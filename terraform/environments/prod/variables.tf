@@ -1,0 +1,128 @@
+variable "project_id" {
+  description = "GCP project id"
+  type        = string
+}
+
+variable "region" {
+  description = "Region for every regional resource"
+  type        = string
+  default     = "asia-south1"
+}
+
+variable "name_prefix" {
+  description = "Prefix of resource names"
+  type        = string
+  default     = "agents"
+}
+
+variable "image_tag" {
+  description = "Tag of the images in Artifact Registry. Empty = create only the base infrastructure (no jobs, no service). Set by the Makefile."
+  type        = string
+  default     = ""
+}
+
+# ------------------------------------------------------------------ database
+variable "db_version" {
+  type    = string
+  default = "POSTGRES_18" # same major version as local development
+}
+
+# Sandbox profile (the console's "Sandbox" preset has no API equivalent; these are its settings): Enterprise edition,
+# shared-core machine, single zone, daily backups without point-in-time recovery. Not covered by the Cloud SQL SLA.
+# To move up later: db_tier = "db-custom-1-3840" (1 dedicated vCPU / 3.75 GB) and db_pitr = true; changing the tier
+# restarts the instance (a few minutes of downtime), the data stays.
+variable "db_tier" {
+  description = "Cloud SQL machine type. db-f1-micro = shared vCPU / 0.6 GB / max 25 connections (cheapest; pools sized for it)."
+  type        = string
+  default     = "db-f1-micro"
+}
+
+variable "db_pitr" {
+  description = "Point-in-time recovery (keeps transaction logs). Off in sandbox: daily backups only."
+  type        = bool
+  default     = false
+}
+
+variable "db_deletion_protection" {
+  description = "Blocks deleting the Cloud SQL instance (Terraform and API). Set false only to tear everything down."
+  type        = bool
+  default     = true
+}
+
+# ------------------------------------------------------------------ application
+variable "app_env" {
+  description = "APP_ENV of the backend: demo (allows demo users) or production"
+  type        = string
+  default     = "demo"
+}
+
+variable "seed_demo_data" {
+  description = "Load demo users + fixture masters at start-up (refused by the app when app_env = production)"
+  type        = bool
+  default     = true
+}
+
+variable "backend_env" {
+  description = "Extra non-secret backend environment variables (e.g. LLM_DAILY_BUDGET_INR, WORKER_COUNT)"
+  type        = map(string)
+  default     = {}
+}
+
+# ------------------------------------------------------------------ LLM gateway (Microsoft Foundry upstream)
+variable "foundry_resource" {
+  description = "Foundry resource NAME (the <name> in https://<name>.services.ai.azure.com), not a URL"
+  type        = string
+}
+
+variable "claude_fast_model" {
+  description = "Foundry deployment name behind fast-model"
+  type        = string
+  default     = "claude-haiku-5-5"
+}
+
+variable "claude_standard_model" {
+  description = "Foundry deployment name behind standard-model"
+  type        = string
+  default     = "claude-sonnet-5-5"
+}
+
+variable "claude_reasoning_model" {
+  description = "Foundry deployment name behind reasoning-model"
+  type        = string
+  default     = "claude-opus-5-5"
+}
+
+variable "gateway_env" {
+  description = "Extra non-secret gateway environment variables: rate limits and budgets from keys.yaml (LLM_PROVIDER_RPM_LIMIT, ...)"
+  type        = map(string)
+  default     = {}
+}
+
+# ------------------------------------------------------------------ cost
+variable "cpu_always_on" {
+  description = "false = request-based billing (cheapest; background work pauses while nobody is connected). true = CPU always on."
+  type        = bool
+  default     = false
+}
+
+variable "budget_inr" {
+  description = "Monthly budget in INR (the billing account's currency). Alert e-mails at 50/90/100% and at a forecast of 100%. Alerts only: nothing is stopped."
+  type        = number
+  default     = 5000
+}
+
+# ------------------------------------------------------------------ Cloud Run sizing
+variable "frontend_resources" {
+  type    = object({ cpu = string, memory = string })
+  default = { cpu = "1", memory = "256Mi" }
+}
+
+variable "backend_resources" {
+  type    = object({ cpu = string, memory = string })
+  default = { cpu = "1", memory = "1Gi" }
+}
+
+variable "gateway_resources" {
+  type    = object({ cpu = string, memory = string })
+  default = { cpu = "1", memory = "1536Mi" }
+}
