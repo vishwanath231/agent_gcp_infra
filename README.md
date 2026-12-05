@@ -100,12 +100,12 @@ offers no other way to create the first login, so nobody could sign in. Switch t
 
 ## 15-day production run (production.tfvars.example, owner decision 06-Dec-2026)
 
-- `cpu_always_on = true`: instance-based billing, one instance. Containers are frontend 0.25 vCPU / 256 MiB, backend
-  1 / 1 GiB and gateway 1 / 1.5 GiB.
+- `cpu_always_on = true`: instance-based billing, one instance. Containers are frontend 1 vCPU / 256 MiB, backend
+  1 / 1 GiB and gateway 1 / 1.5 GiB (3 vCPU / 2.75 GiB; final owner decision, no fractional CPU).
 - `db_tier = "db-f1-micro"`, `db_backups_enabled = false` (no backups, no PITR; no final backup at deletion) and
   deletion protection on.
 - `data_bucket_versions = false`: no object versions or soft-delete copies of application files.
-- Budget INR 7,000 for the fixed period `budget_start_date`..`budget_end_date`, with actual-spend alerts at 50/80/100%.
-- Estimated about INR 6,400 for 15 days before taxes.
+- Budget INR 10,000 for the fixed period `budget_start_date`..`budget_end_date`, with actual-spend alerts at 50/80/100%.
+- Estimated about INR 8,100 for 15 days before taxes (owner-accepted).
 - Evaluation, cost basis and the day-15 decommissioning procedure: agent-backend
   `docs/operations/production-deployment.md` §5.

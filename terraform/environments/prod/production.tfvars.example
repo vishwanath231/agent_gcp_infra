@@ -29,16 +29,16 @@ db_deletion_protection = true
 data_bucket_versions = false
 
 # One instance (min = max = 1), CPU always allocated (instance-based billing): workers, scheduler, lease recovery and
-# the gateway's spend-log writes never pause. nginx needs a quarter vCPU; backend and gateway keep a full one (the
-# gateway holds ~1.1 GiB at idle).
+# the gateway's spend-log writes never pause. Final owner decision 06-Dec-2026: 1 vCPU per container (3 vCPU /
+# 2.75 GiB in total, no fractional CPU); the gateway holds ~1.1 GiB at idle.
 cpu_always_on      = true
-frontend_resources = { cpu = "0.25", memory = "256Mi" }
+frontend_resources = { cpu = "1", memory = "256Mi" }
 backend_resources  = { cpu = "1", memory = "1Gi" }
 gateway_resources  = { cpu = "1", memory = "1536Mi" }
 
-# Google Cloud budget alert: INR 7,000 for the whole run (fixed period: deployment day to day 15 + 1 for the
-# teardown), alerts at 50 %, 80 %, 100 % of actual spend. Alerts only, never a cap.
-budget_inr        = 7000
+# Google Cloud budget alert: INR 10,000 for the whole 15-day run (fixed period, owner decision 06-Dec-2026; estimate
+# INR 8,097 before tax), alerts at 50 %, 80 %, 100 % of actual spend. Alerts only, never a cap.
+budget_inr        = 10000
 budget_thresholds = [0.5, 0.8, 1.0]
 budget_start_date = "OWNER-INPUT-YYYY-MM-DD" # deployment day
 budget_end_date   = "OWNER-INPUT-YYYY-MM-DD" # deployment day + 15
