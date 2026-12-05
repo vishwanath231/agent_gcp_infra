@@ -1,0 +1,2452 @@
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+ <= read (data resources)
+
+Terraform will perform the following actions:
+
+  # google_cloud_run_v2_job_iam_member.ops_check_scheduler[0] will be created
+  + resource "google_cloud_run_v2_job_iam_member" "ops_check_scheduler" {
+      + etag     = (known after apply)
+      + id       = (known after apply)
+      + location = "asia-south1"
+      + member   = "serviceAccount:agents-sched@project-13dd82f3-3571-4351-957.iam.gserviceaccount.com"
+      + name     = "agents-ops-check"
+      + project  = "project-13dd82f3-3571-4351-957"
+      + role     = "roles/run.invoker"
+    }
+
+  # google_cloud_scheduler_job.ops_check[0] will be created
+  + resource "google_cloud_scheduler_job" "ops_check" {
+      + attempt_deadline = "60s"
+      + deletion_policy  = "DELETE"
+      + description      = "Daily operations check (Cloud Run job agents-ops-check)"
+      + id               = (known after apply)
+      + name             = "agents-ops-check"
+      + paused           = (known after apply)
+      + project          = "project-13dd82f3-3571-4351-957"
+      + region           = "asia-south1"
+      + schedule         = "30 8 * * *"
+      + state            = (known after apply)
+      + time_zone        = "Asia/Kolkata"
+
+      + http_target {
+          + http_method = "POST"
+          + uri         = "https://run.googleapis.com/v2/projects/project-13dd82f3-3571-4351-957/locations/asia-south1/jobs/agents-ops-check:run"
+
+          + oauth_token {
+              + scope                 = "https://www.googleapis.com/auth/cloud-platform"
+              + service_account_email = "agents-sched@project-13dd82f3-3571-4351-957.iam.gserviceaccount.com"
+            }
+        }
+
+      + retry_config {
+          + max_backoff_duration = (known after apply)
+          + max_doublings        = (known after apply)
+          + max_retry_duration   = (known after apply)
+          + min_backoff_duration = (known after apply)
+          + retry_count          = 0
+        }
+    }
+
+  # random_password.gw_key["litellm-master-key"] will be created
+  + resource "random_password" "gw_key" {
+      + bcrypt_hash = (sensitive value)
+      + id          = (known after apply)
+      + length      = 40
+      + lower       = true
+      + min_lower   = 0
+      + min_numeric = 0
+      + min_special = 0
+      + min_upper   = 0
+      + number      = true
+      + numeric     = true
+      + result      = (sensitive value)
+      + special     = false
+      + upper       = true
+    }
+
+  # random_password.gw_key["litellm-procurement-key"] will be created
+  + resource "random_password" "gw_key" {
+      + bcrypt_hash = (sensitive value)
+      + id          = (known after apply)
+      + length      = 40
+      + lower       = true
+      + min_lower   = 0
+      + min_numeric = 0
+      + min_special = 0
+      + min_upper   = 0
+      + number      = true
+      + numeric     = true
+      + result      = (sensitive value)
+      + special     = false
+      + upper       = true
+    }
+
+  # random_password.gw_key["litellm-sales-key"] will be created
+  + resource "random_password" "gw_key" {
+      + bcrypt_hash = (sensitive value)
+      + id          = (known after apply)
+      + length      = 40
+      + lower       = true
+      + min_lower   = 0
+      + min_numeric = 0
+      + min_special = 0
+      + min_upper   = 0
+      + number      = true
+      + numeric     = true
+      + result      = (sensitive value)
+      + special     = false
+      + upper       = true
+    }
+
+  # random_password.pw["db-admin-password"] will be created
+  + resource "random_password" "pw" {
+      + bcrypt_hash = (sensitive value)
+      + id          = (known after apply)
+      + length      = 40
+      + lower       = true
+      + min_lower   = 0
+      + min_numeric = 0
+      + min_special = 0
+      + min_upper   = 0
+      + number      = true
+      + numeric     = true
+      + result      = (sensitive value)
+      + special     = false
+      + upper       = true
+    }
+
+  # random_password.pw["db-app-password"] will be created
+  + resource "random_password" "pw" {
+      + bcrypt_hash = (sensitive value)
+      + id          = (known after apply)
+      + length      = 40
+      + lower       = true
+      + min_lower   = 0
+      + min_numeric = 0
+      + min_special = 0
+      + min_upper   = 0
+      + number      = true
+      + numeric     = true
+      + result      = (sensitive value)
+      + special     = false
+      + upper       = true
+    }
+
+  # random_password.pw["db-migrator-password"] will be created
+  + resource "random_password" "pw" {
+      + bcrypt_hash = (sensitive value)
+      + id          = (known after apply)
+      + length      = 40
+      + lower       = true
+      + min_lower   = 0
+      + min_numeric = 0
+      + min_special = 0
+      + min_upper   = 0
+      + number      = true
+      + numeric     = true
+      + result      = (sensitive value)
+      + special     = false
+      + upper       = true
+    }
+
+  # random_password.pw["db-readonly-password"] will be created
+  + resource "random_password" "pw" {
+      + bcrypt_hash = (sensitive value)
+      + id          = (known after apply)
+      + length      = 40
+      + lower       = true
+      + min_lower   = 0
+      + min_numeric = 0
+      + min_special = 0
+      + min_upper   = 0
+      + number      = true
+      + numeric     = true
+      + result      = (sensitive value)
+      + special     = false
+      + upper       = true
+    }
+
+  # random_password.pw["demo-password"] will be created
+  + resource "random_password" "pw" {
+      + bcrypt_hash = (sensitive value)
+      + id          = (known after apply)
+      + length      = 40
+      + lower       = true
+      + min_lower   = 0
+      + min_numeric = 0
+      + min_special = 0
+      + min_upper   = 0
+      + number      = true
+      + numeric     = true
+      + result      = (sensitive value)
+      + special     = false
+      + upper       = true
+    }
+
+  # random_password.pw["litellm-db-password"] will be created
+  + resource "random_password" "pw" {
+      + bcrypt_hash = (sensitive value)
+      + id          = (known after apply)
+      + length      = 40
+      + lower       = true
+      + min_lower   = 0
+      + min_numeric = 0
+      + min_special = 0
+      + min_upper   = 0
+      + number      = true
+      + numeric     = true
+      + result      = (sensitive value)
+      + special     = false
+      + upper       = true
+    }
+
+  # random_password.pw["metrics-token"] will be created
+  + resource "random_password" "pw" {
+      + bcrypt_hash = (sensitive value)
+      + id          = (known after apply)
+      + length      = 40
+      + lower       = true
+      + min_lower   = 0
+      + min_numeric = 0
+      + min_special = 0
+      + min_upper   = 0
+      + number      = true
+      + numeric     = true
+      + result      = (sensitive value)
+      + special     = false
+      + upper       = true
+    }
+
+  # random_password.pw["secret-key"] will be created
+  + resource "random_password" "pw" {
+      + bcrypt_hash = (sensitive value)
+      + id          = (known after apply)
+      + length      = 40
+      + lower       = true
+      + min_lower   = 0
+      + min_numeric = 0
+      + min_special = 0
+      + min_upper   = 0
+      + number      = true
+      + numeric     = true
+      + result      = (sensitive value)
+      + special     = false
+      + upper       = true
+    }
+
+  # module.app[0].google_cloud_run_v2_service.this will be created
+  + resource "google_cloud_run_v2_service" "this" {
+      + conditions              = (known after apply)
+      + create_time             = (known after apply)
+      + creator                 = (known after apply)
+      + delete_time             = (known after apply)
+      + deletion_policy         = "DELETE"
+      + deletion_protection     = false
+      + effective_annotations   = (known after apply)
+      + effective_labels        = {
+          + "goog-terraform-provisioned" = "true"
+        }
+      + etag                    = (known after apply)
+      + expire_time             = (known after apply)
+      + generation              = (known after apply)
+      + id                      = (known after apply)
+      + ingress                 = "INGRESS_TRAFFIC_ALL"
+      + last_modifier           = (known after apply)
+      + latest_created_revision = (known after apply)
+      + latest_ready_revision   = (known after apply)
+      + launch_stage            = (known after apply)
+      + location                = "asia-south1"
+      + name                    = "agents"
+      + observed_generation     = (known after apply)
+      + project                 = "project-13dd82f3-3571-4351-957"
+      + reconciling             = (known after apply)
+      + terminal_condition      = (known after apply)
+      + terraform_labels        = {
+          + "goog-terraform-provisioned" = "true"
+        }
+      + traffic_statuses        = (known after apply)
+      + uid                     = (known after apply)
+      + update_time             = (known after apply)
+      + uri                     = (known after apply)
+      + urls                    = (known after apply)
+
+      + scaling (known after apply)
+
+      + template {
+          + execution_environment            = "EXECUTION_ENVIRONMENT_GEN2"
+          + max_instance_request_concurrency = 80
+          + service_account                  = "agents-run@project-13dd82f3-3571-4351-957.iam.gserviceaccount.com"
+          + timeout                          = "3600s"
+
+          + containers {
+              + build_info = (known after apply)
+              + depends_on = [
+                  + "backend",
+                ]
+              + image      = "asia-south1-docker.pkg.dev/project-13dd82f3-3571-4351-957/agents/agent-frontend:20261206-012531"
+              + name       = "frontend"
+
+              + env {
+                  + name  = "API_UPSTREAM"
+                  + value = "http://localhost:8000"
+                }
+
+              + ports {
+                  + container_port = 8080
+                  + name           = (known after apply)
+                }
+
+              + resources {
+                  + cpu_idle = false
+                  + limits   = {
+                      + "cpu"    = "0.25"
+                      + "memory" = "256Mi"
+                    }
+                }
+
+              + startup_probe {
+                  + failure_threshold     = 12
+                  + initial_delay_seconds = 0
+                  + period_seconds        = 5
+                  + timeout_seconds       = 4
+
+                  + tcp_socket {
+                      + port = 8080
+                    }
+                }
+            }
+          + containers {
+              + build_info = (known after apply)
+              + depends_on = []
+              + image      = "asia-south1-docker.pkg.dev/project-13dd82f3-3571-4351-957/agents/agent-backend:20261206-012531"
+              + name       = "backend"
+
+              + env {
+                  + name  = "ALLOW_EXTERNAL_SEND"
+                  + value = "false"
+                }
+              + env {
+                  + name  = "ALLOW_SIMULATED_INTEGRATIONS"
+                  + value = "true"
+                }
+              + env {
+                  + name  = "APP_ENV"
+                  + value = "production"
+                }
+              + env {
+                  + name  = "COOKIE_SECURE"
+                  + value = "true"
+                }
+              + env {
+                  + name  = "CORS_ORIGINS"
+                    # (1 unchanged attribute hidden)
+                }
+              + env {
+                  + name  = "DATABASE_MAX_OVERFLOW"
+                  + value = "2"
+                }
+              + env {
+                  + name  = "DATABASE_POOL_SIZE"
+                  + value = "4"
+                }
+              + env {
+                  + name  = "DATABASE_URL"
+                    # (1 unchanged attribute hidden)
+
+                  + value_source {
+                      + secret_key_ref {
+                          + secret  = "agents-database-url"
+                          + version = "latest"
+                        }
+                    }
+                }
+              + env {
+                  + name  = "DATA_DIR"
+                  + value = "/data"
+                }
+              + env {
+                  + name  = "ERP_MODE"
+                  + value = "fixture"
+                }
+              + env {
+                  + name  = "LITELLM_BASE_URL"
+                  + value = "http://localhost:4000"
+                }
+              + env {
+                  + name  = "LITELLM_PROCUREMENT_API_KEY"
+                    # (1 unchanged attribute hidden)
+
+                  + value_source {
+                      + secret_key_ref {
+                          + secret  = "agents-litellm-procurement-key"
+                          + version = "latest"
+                        }
+                    }
+                }
+              + env {
+                  + name  = "LITELLM_SALES_API_KEY"
+                    # (1 unchanged attribute hidden)
+
+                  + value_source {
+                      + secret_key_ref {
+                          + secret  = "agents-litellm-sales-key"
+                          + version = "latest"
+                        }
+                    }
+                }
+              + env {
+                  + name  = "LLM_DAILY_BUDGET_INR"
+                  + value = "0"
+                }
+              + env {
+                  + name  = "LLM_MODE"
+                  + value = "gateway"
+                }
+              + env {
+                  + name  = "MAIL_MODE"
+                  + value = "simulator"
+                }
+              + env {
+                  + name  = "METRICS_TOKEN"
+                    # (1 unchanged attribute hidden)
+
+                  + value_source {
+                      + secret_key_ref {
+                          + secret  = "agents-metrics-token"
+                          + version = "latest"
+                        }
+                    }
+                }
+              + env {
+                  + name  = "MIGRATE_ON_START"
+                  + value = "false"
+                }
+              + env {
+                  + name  = "RUN_SCHEDULER"
+                  + value = "true"
+                }
+              + env {
+                  + name  = "RUN_WORKERS"
+                  + value = "true"
+                }
+              + env {
+                  + name  = "SECRET_KEY"
+                    # (1 unchanged attribute hidden)
+
+                  + value_source {
+                      + secret_key_ref {
+                          + secret  = "agents-secret-key"
+                          + version = "latest"
+                        }
+                    }
+                }
+              + env {
+                  + name  = "SEED_DEMO_DATA"
+                  + value = "false"
+                }
+              + env {
+                  + name  = "WORKER_COUNT"
+                  + value = "2"
+                }
+
+              + liveness_probe {
+                  + failure_threshold     = 3
+                  + initial_delay_seconds = 0
+                  + period_seconds        = 30
+                  + timeout_seconds       = 5
+
+                  + http_get {
+                      + path = "/healthz"
+                      + port = 8000
+                    }
+                }
+
+              + ports (known after apply)
+
+              + resources {
+                  + cpu_idle = false
+                  + limits   = {
+                      + "cpu"    = "1"
+                      + "memory" = "1Gi"
+                    }
+                }
+
+              + startup_probe {
+                  + failure_threshold     = 36
+                  + initial_delay_seconds = 5
+                  + period_seconds        = 5
+                  + timeout_seconds       = 4
+
+                  + http_get {
+                      + path = "/readyz"
+                      + port = 8000
+                    }
+                }
+
+              + volume_mounts {
+                  + mount_path = "/cloudsql"
+                  + name       = "cloudsql"
+                }
+              + volume_mounts {
+                  + mount_path = "/data"
+                  + name       = "data"
+                }
+            }
+          + containers {
+              + build_info = (known after apply)
+              + depends_on = []
+              + image      = "asia-south1-docker.pkg.dev/project-13dd82f3-3571-4351-957/agents/litellm-gateway:20261206-012531"
+              + name       = "litellm"
+
+              + env {
+                  + name  = "ANTHROPIC_FOUNDRY_API_KEY"
+                    # (1 unchanged attribute hidden)
+
+                  + value_source {
+                      + secret_key_ref {
+                          + secret  = "agents-foundry-api-key"
+                          + version = "latest"
+                        }
+                    }
+                }
+              + env {
+                  + name  = "ANTHROPIC_FOUNDRY_RESOURCE"
+                  + value = "not-configured"
+                }
+              + env {
+                  + name  = "CLAUDE_FAST_MODEL"
+                  + value = "claude-haiku-5-5"
+                }
+              + env {
+                  + name  = "CLAUDE_REASONING_MODEL"
+                  + value = "claude-sonnet-5-5"
+                }
+              + env {
+                  + name  = "CLAUDE_STANDARD_MODEL"
+                  + value = "claude-sonnet-5-5"
+                }
+              + env {
+                  + name  = "DISABLE_ADMIN_UI"
+                  + value = "True"
+                }
+              + env {
+                  + name  = "JSON_LOGS"
+                  + value = "True"
+                }
+              + env {
+                  + name  = "LITELLM_DATABASE_URL"
+                    # (1 unchanged attribute hidden)
+
+                  + value_source {
+                      + secret_key_ref {
+                          + secret  = "agents-litellm-database-url"
+                          + version = "latest"
+                        }
+                    }
+                }
+              + env {
+                  + name  = "LITELLM_DB_PASSWORD"
+                    # (1 unchanged attribute hidden)
+
+                  + value_source {
+                      + secret_key_ref {
+                          + secret  = "agents-litellm-db-password"
+                          + version = "latest"
+                        }
+                    }
+                }
+              + env {
+                  + name  = "LITELLM_LOCAL_MODEL_COST_MAP"
+                  + value = "True"
+                }
+              + env {
+                  + name  = "LITELLM_LOG"
+                  + value = "INFO"
+                }
+              + env {
+                  + name  = "LITELLM_MASTER_KEY"
+                    # (1 unchanged attribute hidden)
+
+                  + value_source {
+                      + secret_key_ref {
+                          + secret  = "agents-litellm-master-key"
+                          + version = "latest"
+                        }
+                    }
+                }
+              + env {
+                  + name  = "LITELLM_PROCUREMENT_API_KEY"
+                    # (1 unchanged attribute hidden)
+
+                  + value_source {
+                      + secret_key_ref {
+                          + secret  = "agents-litellm-procurement-key"
+                          + version = "latest"
+                        }
+                    }
+                }
+              + env {
+                  + name  = "LITELLM_SALES_API_KEY"
+                    # (1 unchanged attribute hidden)
+
+                  + value_source {
+                      + secret_key_ref {
+                          + secret  = "agents-litellm-sales-key"
+                          + version = "latest"
+                        }
+                    }
+                }
+              + env {
+                  + name  = "LITELLM_TELEMETRY"
+                  + value = "False"
+                }
+              + env {
+                  + name  = "LLM_AGENT_KEY_TTL"
+                  + value = "90d"
+                }
+              + env {
+                  + name  = "LLM_GATEWAY_DAILY_BUDGET_USD"
+                  + value = "2"
+                }
+              + env {
+                  + name  = "LLM_PROCUREMENT_DAILY_BUDGET_USD"
+                  + value = "1"
+                }
+              + env {
+                  + name  = "LLM_SALES_DAILY_BUDGET_USD"
+                  + value = "1"
+                }
+              + env {
+                  + name  = "LLM_UPSTREAM"
+                  + value = "foundry"
+                }
+              + env {
+                  + name  = "PRISMA_HIDE_UPDATE_MESSAGE"
+                  + value = "1"
+                }
+
+              + ports (known after apply)
+
+              + resources {
+                  + cpu_idle = false
+                  + limits   = {
+                      + "cpu"    = "1"
+                      + "memory" = "1536Mi"
+                    }
+                }
+
+              + startup_probe {
+                  + failure_threshold     = 30
+                  + initial_delay_seconds = 10
+                  + period_seconds        = 10
+                  + timeout_seconds       = 4
+
+                  + tcp_socket {
+                      + port = 4001
+                    }
+                }
+
+              + volume_mounts {
+                  + mount_path = "/cloudsql"
+                  + name       = "cloudsql"
+                }
+            }
+
+          + scaling {
+              + max_instance_count = 1
+              + min_instance_count = 1
+            }
+
+          + volumes (known after apply)
+        }
+
+      + traffic (known after apply)
+    }
+
+  # module.app[0].google_cloud_run_v2_service_iam_member.public[0] will be created
+  + resource "google_cloud_run_v2_service_iam_member" "public" {
+      + etag     = (known after apply)
+      + id       = (known after apply)
+      + location = "asia-south1"
+      + member   = "allUsers"
+      + name     = "agents"
+      + project  = "project-13dd82f3-3571-4351-957"
+      + role     = "roles/run.invoker"
+    }
+
+  # module.budget.data.google_project.this will be read during apply
+  # (depends on a resource or a module with changes pending)
+ <= data "google_project" "this" {
+      + auto_create_network = (known after apply)
+      + billing_account     = (known after apply)
+      + deletion_policy     = (known after apply)
+      + effective_labels    = (known after apply)
+      + folder_id           = (known after apply)
+      + id                  = (known after apply)
+      + labels              = (known after apply)
+      + name                = (known after apply)
+      + number              = (known after apply)
+      + org_id              = (known after apply)
+      + project_id          = "project-13dd82f3-3571-4351-957"
+      + tags                = (known after apply)
+      + terraform_labels    = (known after apply)
+    }
+
+  # module.budget.google_billing_budget.this will be created
+  + resource "google_billing_budget" "this" {
+      + billing_account = (known after apply)
+      + deletion_policy = (known after apply)
+      + display_name    = "agents (project-13dd82f3-3571-4351-957)"
+      + id              = (known after apply)
+      + name            = (known after apply)
+
+      + amount {
+          + specified_amount {
+              + currency_code = "INR"
+              + units         = "7000"
+            }
+        }
+
+      + budget_filter {
+          + credit_types_treatment = "INCLUDE_ALL_CREDITS"
+          + labels                 = (known after apply)
+          + projects               = (known after apply)
+          + services               = (known after apply)
+
+          + custom_period {
+              + end_date {
+                  + day   = 21
+                  + month = 12
+                  + year  = 2026
+                }
+              + start_date {
+                  + day   = 6
+                  + month = 12
+                  + year  = 2026
+                }
+            }
+        }
+
+      + threshold_rules {
+          + spend_basis       = "CURRENT_SPEND"
+          + threshold_percent = 0.5
+        }
+      + threshold_rules {
+          + spend_basis       = "CURRENT_SPEND"
+          + threshold_percent = 0.8
+        }
+      + threshold_rules {
+          + spend_basis       = "CURRENT_SPEND"
+          + threshold_percent = 1
+        }
+    }
+
+  # module.data_bucket.google_storage_bucket.this will be created
+  + resource "google_storage_bucket" "this" {
+      + deletion_policy             = "DELETE"
+      + effective_labels            = {
+          + "goog-terraform-provisioned" = "true"
+        }
+      + force_destroy               = false
+      + id                          = (known after apply)
+      + location                    = "ASIA-SOUTH1"
+      + name                        = "project-13dd82f3-3571-4351-957-agents-data"
+      + project                     = "project-13dd82f3-3571-4351-957"
+      + project_number              = (known after apply)
+      + public_access_prevention    = "enforced"
+      + rpo                         = (known after apply)
+      + self_link                   = (known after apply)
+      + storage_class               = "STANDARD"
+      + terraform_labels            = {
+          + "goog-terraform-provisioned" = "true"
+        }
+      + time_created                = (known after apply)
+      + uniform_bucket_level_access = true
+      + updated                     = (known after apply)
+      + url                         = (known after apply)
+
+      + soft_delete_policy {
+          + effective_time             = (known after apply)
+          + retention_duration_seconds = 0
+        }
+
+      + versioning {
+          + enabled = false
+        }
+
+      + website (known after apply)
+    }
+
+  # module.data_bucket.google_storage_bucket_iam_member.object_users["run"] will be created
+  + resource "google_storage_bucket_iam_member" "object_users" {
+      + bucket = "project-13dd82f3-3571-4351-957-agents-data"
+      + etag   = (known after apply)
+      + id     = (known after apply)
+      + member = "serviceAccount:agents-run@project-13dd82f3-3571-4351-957.iam.gserviceaccount.com"
+      + role   = "roles/storage.objectUser"
+    }
+
+  # module.database.google_sql_database_instance.this will be created
+  + resource "google_sql_database_instance" "this" {
+      + available_maintenance_versions       = (known after apply)
+      + connection_name                      = (known after apply)
+      + database_version                     = "POSTGRES_18"
+      + deletion_policy                      = "DELETE"
+      + deletion_protection                  = true
+      + dns_name                             = (known after apply)
+      + dns_names                            = (known after apply)
+      + encryption_key_name                  = (known after apply)
+      + enforce_new_sql_network_architecture = (known after apply)
+      + first_ip_address                     = (known after apply)
+      + id                                   = (known after apply)
+      + instance_type                        = (known after apply)
+      + ip_address                           = (known after apply)
+      + maintenance_version                  = (known after apply)
+      + master_instance_name                 = (known after apply)
+      + name                                 = "agents-pg"
+      + node_count                           = (known after apply)
+      + private_ip_address                   = (known after apply)
+      + project                              = "project-13dd82f3-3571-4351-957"
+      + psc_service_attachment_link          = (known after apply)
+      + public_ip_address                    = (known after apply)
+      + region                               = "asia-south1"
+      + replica_names                        = (known after apply)
+      + root_password_wo                     = (write-only attribute)
+      + self_link                            = (known after apply)
+      + server_ca_cert                       = (sensitive value)
+      + service_account_email_address        = (known after apply)
+
+      + replica_configuration (known after apply)
+
+      + replication_cluster (known after apply)
+
+      + settings {
+          + activation_policy                = "ALWAYS"
+          + availability_type                = "ZONAL"
+          + connector_enforcement            = (known after apply)
+          + data_api_access                  = (known after apply)
+          + data_disk_provisioned_iops       = (known after apply)
+          + data_disk_provisioned_throughput = (known after apply)
+          + deletion_protection_enabled      = true
+          + disk_autoresize                  = true
+          + disk_autoresize_limit            = 0
+          + disk_size                        = 10
+          + disk_type                        = "PD_SSD"
+          + edition                          = "ENTERPRISE"
+          + effective_availability_type      = (known after apply)
+          + pricing_plan                     = "PER_USE"
+          + replication_lag_max_seconds      = (known after apply)
+          + tier                             = "db-f1-micro"
+          + user_labels                      = (known after apply)
+          + version                          = (known after apply)
+
+          + backup_configuration {
+              + backup_tier                    = (known after apply)
+              + enabled                        = false
+              + point_in_time_recovery_enabled = false
+              + start_time                     = (known after apply)
+              + transaction_log_retention_days = (known after apply)
+
+              + backup_retention_settings (known after apply)
+            }
+
+          + connection_pool_config (known after apply)
+
+          + data_cache_config (known after apply)
+
+          + final_backup_config {
+              + enabled = false
+            }
+
+          + insights_config {
+              + query_insights_enabled = true
+              + query_plans_per_minute = (known after apply)
+              + query_string_length    = (known after apply)
+            }
+
+          + ip_configuration {
+              + ipv4_enabled   = true
+              + server_ca_mode = (known after apply)
+              + ssl_mode       = "ENCRYPTED_ONLY"
+            }
+
+          + location_preference (known after apply)
+
+          + maintenance_window {
+              + day  = 7
+              + hour = 21
+            }
+
+          + read_pool_auto_scale_config (known after apply)
+        }
+    }
+
+  # module.database.google_sql_user.admin will be created
+  + resource "google_sql_user" "admin" {
+      + deletion_policy         = "DELETE"
+      + host                    = (known after apply)
+      + iam_email               = (known after apply)
+      + id                      = (known after apply)
+      + instance                = "agents-pg"
+      + name                    = "agents_admin"
+      + password                = (sensitive value)
+      + password_wo             = (write-only attribute)
+      + project                 = "project-13dd82f3-3571-4351-957"
+      + sql_server_user_details = (known after apply)
+    }
+
+  # module.job_dbinit[0].google_cloud_run_v2_job.this will be created
+  + resource "google_cloud_run_v2_job" "this" {
+      + conditions               = (known after apply)
+      + create_time              = (known after apply)
+      + creator                  = (known after apply)
+      + delete_time              = (known after apply)
+      + deletion_policy          = "DELETE"
+      + deletion_protection      = false
+      + effective_annotations    = (known after apply)
+      + effective_labels         = {
+          + "goog-terraform-provisioned" = "true"
+        }
+      + etag                     = (known after apply)
+      + execution_count          = (known after apply)
+      + expire_time              = (known after apply)
+      + generation               = (known after apply)
+      + id                       = (known after apply)
+      + last_modifier            = (known after apply)
+      + latest_created_execution = (known after apply)
+      + launch_stage             = (known after apply)
+      + location                 = "asia-south1"
+      + name                     = "agents-dbinit"
+      + observed_generation      = (known after apply)
+      + project                  = "project-13dd82f3-3571-4351-957"
+      + reconciling              = (known after apply)
+      + terminal_condition       = (known after apply)
+      + terraform_labels         = {
+          + "goog-terraform-provisioned" = "true"
+        }
+      + uid                      = (known after apply)
+      + update_time              = (known after apply)
+
+      + template {
+          + parallelism = (known after apply)
+          + task_count  = 1
+
+          + template {
+              + execution_environment = (known after apply)
+              + max_retries           = 0
+              + service_account       = "agents-jobs@project-13dd82f3-3571-4351-957.iam.gserviceaccount.com"
+              + timeout               = "600s"
+
+              + containers {
+                  + image = "asia-south1-docker.pkg.dev/project-13dd82f3-3571-4351-957/agents/dbinit:20261206-012531"
+
+                  + env {
+                      + name  = "APP_DB_NAME"
+                      + value = "manufacturing_agents"
+                    }
+                  + env {
+                      + name  = "DB_APP_PASSWORD"
+                        # (1 unchanged attribute hidden)
+
+                      + value_source {
+                          + secret_key_ref {
+                              + secret  = "agents-db-app-password"
+                              + version = "latest"
+                            }
+                        }
+                    }
+                  + env {
+                      + name  = "DB_MIGRATOR_PASSWORD"
+                        # (1 unchanged attribute hidden)
+
+                      + value_source {
+                          + secret_key_ref {
+                              + secret  = "agents-db-migrator-password"
+                              + version = "latest"
+                            }
+                        }
+                    }
+                  + env {
+                      + name  = "DB_READONLY_PASSWORD"
+                        # (1 unchanged attribute hidden)
+
+                      + value_source {
+                          + secret_key_ref {
+                              + secret  = "agents-db-readonly-password"
+                              + version = "latest"
+                            }
+                        }
+                    }
+                  + env {
+                      + name  = "LITELLM_DB_PASSWORD"
+                        # (1 unchanged attribute hidden)
+
+                      + value_source {
+                          + secret_key_ref {
+                              + secret  = "agents-litellm-db-password"
+                              + version = "latest"
+                            }
+                        }
+                    }
+                  + env {
+                      + name  = "PGHOST"
+                      + value = (known after apply)
+                    }
+                  + env {
+                      + name  = "PGPASSWORD"
+                        # (1 unchanged attribute hidden)
+
+                      + value_source {
+                          + secret_key_ref {
+                              + secret  = "agents-db-admin-password"
+                              + version = "latest"
+                            }
+                        }
+                    }
+                  + env {
+                      + name  = "PGUSER"
+                      + value = "agents_admin"
+                    }
+
+                  + resources {
+                      + limits = {
+                          + "cpu"    = "1"
+                          + "memory" = "512Mi"
+                        }
+                    }
+
+                  + startup_probe (known after apply)
+
+                  + volume_mounts (known after apply)
+                }
+
+              + volumes (known after apply)
+            }
+        }
+    }
+
+  # module.job_migrate[0].google_cloud_run_v2_job.this will be created
+  + resource "google_cloud_run_v2_job" "this" {
+      + conditions               = (known after apply)
+      + create_time              = (known after apply)
+      + creator                  = (known after apply)
+      + delete_time              = (known after apply)
+      + deletion_policy          = "DELETE"
+      + deletion_protection      = false
+      + effective_annotations    = (known after apply)
+      + effective_labels         = {
+          + "goog-terraform-provisioned" = "true"
+        }
+      + etag                     = (known after apply)
+      + execution_count          = (known after apply)
+      + expire_time              = (known after apply)
+      + generation               = (known after apply)
+      + id                       = (known after apply)
+      + last_modifier            = (known after apply)
+      + latest_created_execution = (known after apply)
+      + launch_stage             = (known after apply)
+      + location                 = "asia-south1"
+      + name                     = "agents-migrate"
+      + observed_generation      = (known after apply)
+      + project                  = "project-13dd82f3-3571-4351-957"
+      + reconciling              = (known after apply)
+      + terminal_condition       = (known after apply)
+      + terraform_labels         = {
+          + "goog-terraform-provisioned" = "true"
+        }
+      + uid                      = (known after apply)
+      + update_time              = (known after apply)
+
+      + template {
+          + parallelism = (known after apply)
+          + task_count  = 1
+
+          + template {
+              + execution_environment = (known after apply)
+              + max_retries           = 0
+              + service_account       = "agents-jobs@project-13dd82f3-3571-4351-957.iam.gserviceaccount.com"
+              + timeout               = "900s"
+
+              + containers {
+                  + command = [
+                      + "python",
+                      + "-m",
+                      + "app.migrate",
+                    ]
+                  + image   = "asia-south1-docker.pkg.dev/project-13dd82f3-3571-4351-957/agents/agent-backend:20261206-012531"
+
+                  + env {
+                      + name  = "ALLOW_EXTERNAL_SEND"
+                      + value = "false"
+                    }
+                  + env {
+                      + name  = "ALLOW_SIMULATED_INTEGRATIONS"
+                      + value = "true"
+                    }
+                  + env {
+                      + name  = "APP_ENV"
+                      + value = "production"
+                    }
+                  + env {
+                      + name  = "COOKIE_SECURE"
+                      + value = "true"
+                    }
+                  + env {
+                      + name  = "CORS_ORIGINS"
+                        # (1 unchanged attribute hidden)
+                    }
+                  + env {
+                      + name  = "DATABASE_MAX_OVERFLOW"
+                      + value = "2"
+                    }
+                  + env {
+                      + name  = "DATABASE_POOL_SIZE"
+                      + value = "4"
+                    }
+                  + env {
+                      + name  = "DATABASE_URL"
+                        # (1 unchanged attribute hidden)
+
+                      + value_source {
+                          + secret_key_ref {
+                              + secret  = "agents-database-url"
+                              + version = "latest"
+                            }
+                        }
+                    }
+                  + env {
+                      + name  = "DATA_DIR"
+                      + value = "/tmp/data"
+                    }
+                  + env {
+                      + name  = "ERP_MODE"
+                      + value = "fixture"
+                    }
+                  + env {
+                      + name  = "LITELLM_BASE_URL"
+                      + value = "http://localhost:4000"
+                    }
+                  + env {
+                      + name  = "LITELLM_PROCUREMENT_API_KEY"
+                        # (1 unchanged attribute hidden)
+
+                      + value_source {
+                          + secret_key_ref {
+                              + secret  = "agents-litellm-procurement-key"
+                              + version = "latest"
+                            }
+                        }
+                    }
+                  + env {
+                      + name  = "LITELLM_SALES_API_KEY"
+                        # (1 unchanged attribute hidden)
+
+                      + value_source {
+                          + secret_key_ref {
+                              + secret  = "agents-litellm-sales-key"
+                              + version = "latest"
+                            }
+                        }
+                    }
+                  + env {
+                      + name  = "LLM_DAILY_BUDGET_INR"
+                      + value = "0"
+                    }
+                  + env {
+                      + name  = "LLM_MODE"
+                      + value = "gateway"
+                    }
+                  + env {
+                      + name  = "MAIL_MODE"
+                      + value = "simulator"
+                    }
+                  + env {
+                      + name  = "MIGRATE_ON_START"
+                      + value = "false"
+                    }
+                  + env {
+                      + name  = "MIGRATION_DATABASE_URL"
+                        # (1 unchanged attribute hidden)
+
+                      + value_source {
+                          + secret_key_ref {
+                              + secret  = "agents-migration-database-url"
+                              + version = "latest"
+                            }
+                        }
+                    }
+                  + env {
+                      + name  = "RUN_SCHEDULER"
+                      + value = "true"
+                    }
+                  + env {
+                      + name  = "RUN_WORKERS"
+                      + value = "true"
+                    }
+                  + env {
+                      + name  = "SECRET_KEY"
+                        # (1 unchanged attribute hidden)
+
+                      + value_source {
+                          + secret_key_ref {
+                              + secret  = "agents-secret-key"
+                              + version = "latest"
+                            }
+                        }
+                    }
+                  + env {
+                      + name  = "SEED_DEMO_DATA"
+                      + value = "false"
+                    }
+                  + env {
+                      + name  = "WORKER_COUNT"
+                      + value = "2"
+                    }
+
+                  + resources {
+                      + limits = {
+                          + "cpu"    = "1"
+                          + "memory" = "1Gi"
+                        }
+                    }
+
+                  + startup_probe (known after apply)
+
+                  + volume_mounts (known after apply)
+                }
+
+              + volumes (known after apply)
+            }
+        }
+    }
+
+  # module.job_ops_check[0].google_cloud_run_v2_job.this will be created
+  + resource "google_cloud_run_v2_job" "this" {
+      + conditions               = (known after apply)
+      + create_time              = (known after apply)
+      + creator                  = (known after apply)
+      + delete_time              = (known after apply)
+      + deletion_policy          = "DELETE"
+      + deletion_protection      = false
+      + effective_annotations    = (known after apply)
+      + effective_labels         = {
+          + "goog-terraform-provisioned" = "true"
+        }
+      + etag                     = (known after apply)
+      + execution_count          = (known after apply)
+      + expire_time              = (known after apply)
+      + generation               = (known after apply)
+      + id                       = (known after apply)
+      + last_modifier            = (known after apply)
+      + latest_created_execution = (known after apply)
+      + launch_stage             = (known after apply)
+      + location                 = "asia-south1"
+      + name                     = "agents-ops-check"
+      + observed_generation      = (known after apply)
+      + project                  = "project-13dd82f3-3571-4351-957"
+      + reconciling              = (known after apply)
+      + terminal_condition       = (known after apply)
+      + terraform_labels         = {
+          + "goog-terraform-provisioned" = "true"
+        }
+      + uid                      = (known after apply)
+      + update_time              = (known after apply)
+
+      + template {
+          + parallelism = (known after apply)
+          + task_count  = 1
+
+          + template {
+              + execution_environment = (known after apply)
+              + max_retries           = 0
+              + service_account       = "agents-run@project-13dd82f3-3571-4351-957.iam.gserviceaccount.com"
+              + timeout               = "300s"
+
+              + containers {
+                  + command = [
+                      + "python",
+                      + "-m",
+                      + "app.platform.ops",
+                      + "check",
+                      + "--no-gateway",
+                    ]
+                  + image   = "asia-south1-docker.pkg.dev/project-13dd82f3-3571-4351-957/agents/agent-backend:20261206-012531"
+
+                  + env {
+                      + name  = "ALLOW_EXTERNAL_SEND"
+                      + value = "false"
+                    }
+                  + env {
+                      + name  = "ALLOW_SIMULATED_INTEGRATIONS"
+                      + value = "true"
+                    }
+                  + env {
+                      + name  = "APP_ENV"
+                      + value = "production"
+                    }
+                  + env {
+                      + name  = "COOKIE_SECURE"
+                      + value = "true"
+                    }
+                  + env {
+                      + name  = "CORS_ORIGINS"
+                        # (1 unchanged attribute hidden)
+                    }
+                  + env {
+                      + name  = "DATABASE_MAX_OVERFLOW"
+                      + value = "2"
+                    }
+                  + env {
+                      + name  = "DATABASE_POOL_SIZE"
+                      + value = "4"
+                    }
+                  + env {
+                      + name  = "DATABASE_URL"
+                        # (1 unchanged attribute hidden)
+
+                      + value_source {
+                          + secret_key_ref {
+                              + secret  = "agents-database-url"
+                              + version = "latest"
+                            }
+                        }
+                    }
+                  + env {
+                      + name  = "DATA_DIR"
+                      + value = "/tmp/data"
+                    }
+                  + env {
+                      + name  = "ERP_MODE"
+                      + value = "fixture"
+                    }
+                  + env {
+                      + name  = "LITELLM_BASE_URL"
+                      + value = "http://localhost:4000"
+                    }
+                  + env {
+                      + name  = "LITELLM_PROCUREMENT_API_KEY"
+                        # (1 unchanged attribute hidden)
+
+                      + value_source {
+                          + secret_key_ref {
+                              + secret  = "agents-litellm-procurement-key"
+                              + version = "latest"
+                            }
+                        }
+                    }
+                  + env {
+                      + name  = "LITELLM_SALES_API_KEY"
+                        # (1 unchanged attribute hidden)
+
+                      + value_source {
+                          + secret_key_ref {
+                              + secret  = "agents-litellm-sales-key"
+                              + version = "latest"
+                            }
+                        }
+                    }
+                  + env {
+                      + name  = "LLM_DAILY_BUDGET_INR"
+                      + value = "0"
+                    }
+                  + env {
+                      + name  = "LLM_MODE"
+                      + value = "gateway"
+                    }
+                  + env {
+                      + name  = "MAIL_MODE"
+                      + value = "simulator"
+                    }
+                  + env {
+                      + name  = "MIGRATE_ON_START"
+                      + value = "false"
+                    }
+                  + env {
+                      + name  = "RUN_SCHEDULER"
+                      + value = "true"
+                    }
+                  + env {
+                      + name  = "RUN_WORKERS"
+                      + value = "true"
+                    }
+                  + env {
+                      + name  = "SECRET_KEY"
+                        # (1 unchanged attribute hidden)
+
+                      + value_source {
+                          + secret_key_ref {
+                              + secret  = "agents-secret-key"
+                              + version = "latest"
+                            }
+                        }
+                    }
+                  + env {
+                      + name  = "SEED_DEMO_DATA"
+                      + value = "false"
+                    }
+                  + env {
+                      + name  = "WORKER_COUNT"
+                      + value = "2"
+                    }
+
+                  + resources {
+                      + limits = {
+                          + "cpu"    = "1"
+                          + "memory" = "1Gi"
+                        }
+                    }
+
+                  + startup_probe (known after apply)
+
+                  + volume_mounts (known after apply)
+                }
+
+              + volumes (known after apply)
+            }
+        }
+    }
+
+  # module.registry.google_artifact_registry_repository.this will be created
+  + resource "google_artifact_registry_repository" "this" {
+      + create_time      = (known after apply)
+      + deletion_policy  = "DELETE"
+      + description      = "agent-backend, agent-frontend, litellm-gateway, dbinit"
+      + effective_labels = {
+          + "goog-terraform-provisioned" = "true"
+        }
+      + format           = "DOCKER"
+      + id               = (known after apply)
+      + location         = "asia-south1"
+      + mode             = "STANDARD_REPOSITORY"
+      + name             = (known after apply)
+      + project          = "project-13dd82f3-3571-4351-957"
+      + registry_uri     = (known after apply)
+      + repository_id    = "agents"
+      + terraform_labels = {
+          + "goog-terraform-provisioned" = "true"
+        }
+      + update_time      = (known after apply)
+
+      + cleanup_policies {
+          + action = "DELETE"
+          + id     = "delete-old"
+
+          + condition {
+              + older_than            = "2592000s"
+              + package_name_prefixes = []
+              + tag_prefixes          = []
+              + tag_state             = "ANY"
+              + version_name_prefixes = []
+                # (1 unchanged attribute hidden)
+            }
+        }
+      + cleanup_policies {
+          + action = "KEEP"
+          + id     = "keep-recent"
+
+          + most_recent_versions {
+              + keep_count            = 3
+              + package_name_prefixes = []
+            }
+        }
+
+      + vulnerability_scanning_config (known after apply)
+    }
+
+  # module.sa_jobs.google_project_iam_member.roles["roles/cloudsql.client"] will be created
+  + resource "google_project_iam_member" "roles" {
+      + etag    = (known after apply)
+      + id      = (known after apply)
+      + member  = "serviceAccount:agents-jobs@project-13dd82f3-3571-4351-957.iam.gserviceaccount.com"
+      + project = "project-13dd82f3-3571-4351-957"
+      + role    = "roles/cloudsql.client"
+    }
+
+  # module.sa_jobs.google_service_account.this will be created
+  + resource "google_service_account" "this" {
+      + account_id      = "agents-jobs"
+      + deletion_policy = "DELETE"
+      + disabled        = false
+      + display_name    = "Cloud Run jobs (dbinit, migrate)"
+      + email           = "agents-jobs@project-13dd82f3-3571-4351-957.iam.gserviceaccount.com"
+      + id              = (known after apply)
+      + member          = "serviceAccount:agents-jobs@project-13dd82f3-3571-4351-957.iam.gserviceaccount.com"
+      + name            = (known after apply)
+      + project         = "project-13dd82f3-3571-4351-957"
+      + unique_id       = (known after apply)
+    }
+
+  # module.sa_run.google_project_iam_member.roles["roles/cloudsql.client"] will be created
+  + resource "google_project_iam_member" "roles" {
+      + etag    = (known after apply)
+      + id      = (known after apply)
+      + member  = "serviceAccount:agents-run@project-13dd82f3-3571-4351-957.iam.gserviceaccount.com"
+      + project = "project-13dd82f3-3571-4351-957"
+      + role    = "roles/cloudsql.client"
+    }
+
+  # module.sa_run.google_service_account.this will be created
+  + resource "google_service_account" "this" {
+      + account_id      = "agents-run"
+      + deletion_policy = "DELETE"
+      + disabled        = false
+      + display_name    = "Cloud Run service (frontend + backend + gateway) and the ops-check job"
+      + email           = "agents-run@project-13dd82f3-3571-4351-957.iam.gserviceaccount.com"
+      + id              = (known after apply)
+      + member          = "serviceAccount:agents-run@project-13dd82f3-3571-4351-957.iam.gserviceaccount.com"
+      + name            = (known after apply)
+      + project         = "project-13dd82f3-3571-4351-957"
+      + unique_id       = (known after apply)
+    }
+
+  # module.sa_scheduler.google_service_account.this will be created
+  + resource "google_service_account" "this" {
+      + account_id      = "agents-sched"
+      + deletion_policy = "DELETE"
+      + disabled        = false
+      + display_name    = "Cloud Scheduler (starts the ops-check job)"
+      + email           = "agents-sched@project-13dd82f3-3571-4351-957.iam.gserviceaccount.com"
+      + id              = (known after apply)
+      + member          = "serviceAccount:agents-sched@project-13dd82f3-3571-4351-957.iam.gserviceaccount.com"
+      + name            = (known after apply)
+      + project         = "project-13dd82f3-3571-4351-957"
+      + unique_id       = (known after apply)
+    }
+
+  # module.secrets.google_secret_manager_secret.this["database-url"] will be created
+  + resource "google_secret_manager_secret" "this" {
+      + create_time           = (known after apply)
+      + deletion_policy       = "DELETE"
+      + deletion_protection   = false
+      + effective_annotations = (known after apply)
+      + effective_labels      = {
+          + "goog-terraform-provisioned" = "true"
+        }
+      + expire_time           = (known after apply)
+      + id                    = (known after apply)
+      + name                  = (known after apply)
+      + project               = "project-13dd82f3-3571-4351-957"
+      + secret_id             = "agents-database-url"
+      + terraform_labels      = {
+          + "goog-terraform-provisioned" = "true"
+        }
+
+      + replication {
+          + user_managed {
+              + replicas {
+                  + location = "asia-south1"
+                }
+            }
+        }
+    }
+
+  # module.secrets.google_secret_manager_secret.this["db-admin-password"] will be created
+  + resource "google_secret_manager_secret" "this" {
+      + create_time           = (known after apply)
+      + deletion_policy       = "DELETE"
+      + deletion_protection   = false
+      + effective_annotations = (known after apply)
+      + effective_labels      = {
+          + "goog-terraform-provisioned" = "true"
+        }
+      + expire_time           = (known after apply)
+      + id                    = (known after apply)
+      + name                  = (known after apply)
+      + project               = "project-13dd82f3-3571-4351-957"
+      + secret_id             = "agents-db-admin-password"
+      + terraform_labels      = {
+          + "goog-terraform-provisioned" = "true"
+        }
+
+      + replication {
+          + user_managed {
+              + replicas {
+                  + location = "asia-south1"
+                }
+            }
+        }
+    }
+
+  # module.secrets.google_secret_manager_secret.this["db-app-password"] will be created
+  + resource "google_secret_manager_secret" "this" {
+      + create_time           = (known after apply)
+      + deletion_policy       = "DELETE"
+      + deletion_protection   = false
+      + effective_annotations = (known after apply)
+      + effective_labels      = {
+          + "goog-terraform-provisioned" = "true"
+        }
+      + expire_time           = (known after apply)
+      + id                    = (known after apply)
+      + name                  = (known after apply)
+      + project               = "project-13dd82f3-3571-4351-957"
+      + secret_id             = "agents-db-app-password"
+      + terraform_labels      = {
+          + "goog-terraform-provisioned" = "true"
+        }
+
+      + replication {
+          + user_managed {
+              + replicas {
+                  + location = "asia-south1"
+                }
+            }
+        }
+    }
+
+  # module.secrets.google_secret_manager_secret.this["db-migrator-password"] will be created
+  + resource "google_secret_manager_secret" "this" {
+      + create_time           = (known after apply)
+      + deletion_policy       = "DELETE"
+      + deletion_protection   = false
+      + effective_annotations = (known after apply)
+      + effective_labels      = {
+          + "goog-terraform-provisioned" = "true"
+        }
+      + expire_time           = (known after apply)
+      + id                    = (known after apply)
+      + name                  = (known after apply)
+      + project               = "project-13dd82f3-3571-4351-957"
+      + secret_id             = "agents-db-migrator-password"
+      + terraform_labels      = {
+          + "goog-terraform-provisioned" = "true"
+        }
+
+      + replication {
+          + user_managed {
+              + replicas {
+                  + location = "asia-south1"
+                }
+            }
+        }
+    }
+
+  # module.secrets.google_secret_manager_secret.this["db-readonly-password"] will be created
+  + resource "google_secret_manager_secret" "this" {
+      + create_time           = (known after apply)
+      + deletion_policy       = "DELETE"
+      + deletion_protection   = false
+      + effective_annotations = (known after apply)
+      + effective_labels      = {
+          + "goog-terraform-provisioned" = "true"
+        }
+      + expire_time           = (known after apply)
+      + id                    = (known after apply)
+      + name                  = (known after apply)
+      + project               = "project-13dd82f3-3571-4351-957"
+      + secret_id             = "agents-db-readonly-password"
+      + terraform_labels      = {
+          + "goog-terraform-provisioned" = "true"
+        }
+
+      + replication {
+          + user_managed {
+              + replicas {
+                  + location = "asia-south1"
+                }
+            }
+        }
+    }
+
+  # module.secrets.google_secret_manager_secret.this["demo-password"] will be created
+  + resource "google_secret_manager_secret" "this" {
+      + create_time           = (known after apply)
+      + deletion_policy       = "DELETE"
+      + deletion_protection   = false
+      + effective_annotations = (known after apply)
+      + effective_labels      = {
+          + "goog-terraform-provisioned" = "true"
+        }
+      + expire_time           = (known after apply)
+      + id                    = (known after apply)
+      + name                  = (known after apply)
+      + project               = "project-13dd82f3-3571-4351-957"
+      + secret_id             = "agents-demo-password"
+      + terraform_labels      = {
+          + "goog-terraform-provisioned" = "true"
+        }
+
+      + replication {
+          + user_managed {
+              + replicas {
+                  + location = "asia-south1"
+                }
+            }
+        }
+    }
+
+  # module.secrets.google_secret_manager_secret.this["foundry-api-key"] will be created
+  + resource "google_secret_manager_secret" "this" {
+      + create_time           = (known after apply)
+      + deletion_policy       = "DELETE"
+      + deletion_protection   = false
+      + effective_annotations = (known after apply)
+      + effective_labels      = {
+          + "goog-terraform-provisioned" = "true"
+        }
+      + expire_time           = (known after apply)
+      + id                    = (known after apply)
+      + name                  = (known after apply)
+      + project               = "project-13dd82f3-3571-4351-957"
+      + secret_id             = "agents-foundry-api-key"
+      + terraform_labels      = {
+          + "goog-terraform-provisioned" = "true"
+        }
+
+      + replication {
+          + user_managed {
+              + replicas {
+                  + location = "asia-south1"
+                }
+            }
+        }
+    }
+
+  # module.secrets.google_secret_manager_secret.this["litellm-database-url"] will be created
+  + resource "google_secret_manager_secret" "this" {
+      + create_time           = (known after apply)
+      + deletion_policy       = "DELETE"
+      + deletion_protection   = false
+      + effective_annotations = (known after apply)
+      + effective_labels      = {
+          + "goog-terraform-provisioned" = "true"
+        }
+      + expire_time           = (known after apply)
+      + id                    = (known after apply)
+      + name                  = (known after apply)
+      + project               = "project-13dd82f3-3571-4351-957"
+      + secret_id             = "agents-litellm-database-url"
+      + terraform_labels      = {
+          + "goog-terraform-provisioned" = "true"
+        }
+
+      + replication {
+          + user_managed {
+              + replicas {
+                  + location = "asia-south1"
+                }
+            }
+        }
+    }
+
+  # module.secrets.google_secret_manager_secret.this["litellm-db-password"] will be created
+  + resource "google_secret_manager_secret" "this" {
+      + create_time           = (known after apply)
+      + deletion_policy       = "DELETE"
+      + deletion_protection   = false
+      + effective_annotations = (known after apply)
+      + effective_labels      = {
+          + "goog-terraform-provisioned" = "true"
+        }
+      + expire_time           = (known after apply)
+      + id                    = (known after apply)
+      + name                  = (known after apply)
+      + project               = "project-13dd82f3-3571-4351-957"
+      + secret_id             = "agents-litellm-db-password"
+      + terraform_labels      = {
+          + "goog-terraform-provisioned" = "true"
+        }
+
+      + replication {
+          + user_managed {
+              + replicas {
+                  + location = "asia-south1"
+                }
+            }
+        }
+    }
+
+  # module.secrets.google_secret_manager_secret.this["litellm-master-key"] will be created
+  + resource "google_secret_manager_secret" "this" {
+      + create_time           = (known after apply)
+      + deletion_policy       = "DELETE"
+      + deletion_protection   = false
+      + effective_annotations = (known after apply)
+      + effective_labels      = {
+          + "goog-terraform-provisioned" = "true"
+        }
+      + expire_time           = (known after apply)
+      + id                    = (known after apply)
+      + name                  = (known after apply)
+      + project               = "project-13dd82f3-3571-4351-957"
+      + secret_id             = "agents-litellm-master-key"
+      + terraform_labels      = {
+          + "goog-terraform-provisioned" = "true"
+        }
+
+      + replication {
+          + user_managed {
+              + replicas {
+                  + location = "asia-south1"
+                }
+            }
+        }
+    }
+
+  # module.secrets.google_secret_manager_secret.this["litellm-procurement-key"] will be created
+  + resource "google_secret_manager_secret" "this" {
+      + create_time           = (known after apply)
+      + deletion_policy       = "DELETE"
+      + deletion_protection   = false
+      + effective_annotations = (known after apply)
+      + effective_labels      = {
+          + "goog-terraform-provisioned" = "true"
+        }
+      + expire_time           = (known after apply)
+      + id                    = (known after apply)
+      + name                  = (known after apply)
+      + project               = "project-13dd82f3-3571-4351-957"
+      + secret_id             = "agents-litellm-procurement-key"
+      + terraform_labels      = {
+          + "goog-terraform-provisioned" = "true"
+        }
+
+      + replication {
+          + user_managed {
+              + replicas {
+                  + location = "asia-south1"
+                }
+            }
+        }
+    }
+
+  # module.secrets.google_secret_manager_secret.this["litellm-sales-key"] will be created
+  + resource "google_secret_manager_secret" "this" {
+      + create_time           = (known after apply)
+      + deletion_policy       = "DELETE"
+      + deletion_protection   = false
+      + effective_annotations = (known after apply)
+      + effective_labels      = {
+          + "goog-terraform-provisioned" = "true"
+        }
+      + expire_time           = (known after apply)
+      + id                    = (known after apply)
+      + name                  = (known after apply)
+      + project               = "project-13dd82f3-3571-4351-957"
+      + secret_id             = "agents-litellm-sales-key"
+      + terraform_labels      = {
+          + "goog-terraform-provisioned" = "true"
+        }
+
+      + replication {
+          + user_managed {
+              + replicas {
+                  + location = "asia-south1"
+                }
+            }
+        }
+    }
+
+  # module.secrets.google_secret_manager_secret.this["metrics-token"] will be created
+  + resource "google_secret_manager_secret" "this" {
+      + create_time           = (known after apply)
+      + deletion_policy       = "DELETE"
+      + deletion_protection   = false
+      + effective_annotations = (known after apply)
+      + effective_labels      = {
+          + "goog-terraform-provisioned" = "true"
+        }
+      + expire_time           = (known after apply)
+      + id                    = (known after apply)
+      + name                  = (known after apply)
+      + project               = "project-13dd82f3-3571-4351-957"
+      + secret_id             = "agents-metrics-token"
+      + terraform_labels      = {
+          + "goog-terraform-provisioned" = "true"
+        }
+
+      + replication {
+          + user_managed {
+              + replicas {
+                  + location = "asia-south1"
+                }
+            }
+        }
+    }
+
+  # module.secrets.google_secret_manager_secret.this["migration-database-url"] will be created
+  + resource "google_secret_manager_secret" "this" {
+      + create_time           = (known after apply)
+      + deletion_policy       = "DELETE"
+      + deletion_protection   = false
+      + effective_annotations = (known after apply)
+      + effective_labels      = {
+          + "goog-terraform-provisioned" = "true"
+        }
+      + expire_time           = (known after apply)
+      + id                    = (known after apply)
+      + name                  = (known after apply)
+      + project               = "project-13dd82f3-3571-4351-957"
+      + secret_id             = "agents-migration-database-url"
+      + terraform_labels      = {
+          + "goog-terraform-provisioned" = "true"
+        }
+
+      + replication {
+          + user_managed {
+              + replicas {
+                  + location = "asia-south1"
+                }
+            }
+        }
+    }
+
+  # module.secrets.google_secret_manager_secret.this["secret-key"] will be created
+  + resource "google_secret_manager_secret" "this" {
+      + create_time           = (known after apply)
+      + deletion_policy       = "DELETE"
+      + deletion_protection   = false
+      + effective_annotations = (known after apply)
+      + effective_labels      = {
+          + "goog-terraform-provisioned" = "true"
+        }
+      + expire_time           = (known after apply)
+      + id                    = (known after apply)
+      + name                  = (known after apply)
+      + project               = "project-13dd82f3-3571-4351-957"
+      + secret_id             = "agents-secret-key"
+      + terraform_labels      = {
+          + "goog-terraform-provisioned" = "true"
+        }
+
+      + replication {
+          + user_managed {
+              + replicas {
+                  + location = "asia-south1"
+                }
+            }
+        }
+    }
+
+  # module.secrets.google_secret_manager_secret_iam_member.access["database-url|jobs"] will be created
+  + resource "google_secret_manager_secret_iam_member" "access" {
+      + etag      = (known after apply)
+      + id        = (known after apply)
+      + member    = "serviceAccount:agents-jobs@project-13dd82f3-3571-4351-957.iam.gserviceaccount.com"
+      + project   = "project-13dd82f3-3571-4351-957"
+      + role      = "roles/secretmanager.secretAccessor"
+      + secret_id = "agents-database-url"
+    }
+
+  # module.secrets.google_secret_manager_secret_iam_member.access["database-url|run"] will be created
+  + resource "google_secret_manager_secret_iam_member" "access" {
+      + etag      = (known after apply)
+      + id        = (known after apply)
+      + member    = "serviceAccount:agents-run@project-13dd82f3-3571-4351-957.iam.gserviceaccount.com"
+      + project   = "project-13dd82f3-3571-4351-957"
+      + role      = "roles/secretmanager.secretAccessor"
+      + secret_id = "agents-database-url"
+    }
+
+  # module.secrets.google_secret_manager_secret_iam_member.access["db-admin-password|jobs"] will be created
+  + resource "google_secret_manager_secret_iam_member" "access" {
+      + etag      = (known after apply)
+      + id        = (known after apply)
+      + member    = "serviceAccount:agents-jobs@project-13dd82f3-3571-4351-957.iam.gserviceaccount.com"
+      + project   = "project-13dd82f3-3571-4351-957"
+      + role      = "roles/secretmanager.secretAccessor"
+      + secret_id = "agents-db-admin-password"
+    }
+
+  # module.secrets.google_secret_manager_secret_iam_member.access["db-app-password|jobs"] will be created
+  + resource "google_secret_manager_secret_iam_member" "access" {
+      + etag      = (known after apply)
+      + id        = (known after apply)
+      + member    = "serviceAccount:agents-jobs@project-13dd82f3-3571-4351-957.iam.gserviceaccount.com"
+      + project   = "project-13dd82f3-3571-4351-957"
+      + role      = "roles/secretmanager.secretAccessor"
+      + secret_id = "agents-db-app-password"
+    }
+
+  # module.secrets.google_secret_manager_secret_iam_member.access["db-migrator-password|jobs"] will be created
+  + resource "google_secret_manager_secret_iam_member" "access" {
+      + etag      = (known after apply)
+      + id        = (known after apply)
+      + member    = "serviceAccount:agents-jobs@project-13dd82f3-3571-4351-957.iam.gserviceaccount.com"
+      + project   = "project-13dd82f3-3571-4351-957"
+      + role      = "roles/secretmanager.secretAccessor"
+      + secret_id = "agents-db-migrator-password"
+    }
+
+  # module.secrets.google_secret_manager_secret_iam_member.access["db-readonly-password|jobs"] will be created
+  + resource "google_secret_manager_secret_iam_member" "access" {
+      + etag      = (known after apply)
+      + id        = (known after apply)
+      + member    = "serviceAccount:agents-jobs@project-13dd82f3-3571-4351-957.iam.gserviceaccount.com"
+      + project   = "project-13dd82f3-3571-4351-957"
+      + role      = "roles/secretmanager.secretAccessor"
+      + secret_id = "agents-db-readonly-password"
+    }
+
+  # module.secrets.google_secret_manager_secret_iam_member.access["demo-password|run"] will be created
+  + resource "google_secret_manager_secret_iam_member" "access" {
+      + etag      = (known after apply)
+      + id        = (known after apply)
+      + member    = "serviceAccount:agents-run@project-13dd82f3-3571-4351-957.iam.gserviceaccount.com"
+      + project   = "project-13dd82f3-3571-4351-957"
+      + role      = "roles/secretmanager.secretAccessor"
+      + secret_id = "agents-demo-password"
+    }
+
+  # module.secrets.google_secret_manager_secret_iam_member.access["foundry-api-key|run"] will be created
+  + resource "google_secret_manager_secret_iam_member" "access" {
+      + etag      = (known after apply)
+      + id        = (known after apply)
+      + member    = "serviceAccount:agents-run@project-13dd82f3-3571-4351-957.iam.gserviceaccount.com"
+      + project   = "project-13dd82f3-3571-4351-957"
+      + role      = "roles/secretmanager.secretAccessor"
+      + secret_id = "agents-foundry-api-key"
+    }
+
+  # module.secrets.google_secret_manager_secret_iam_member.access["litellm-database-url|run"] will be created
+  + resource "google_secret_manager_secret_iam_member" "access" {
+      + etag      = (known after apply)
+      + id        = (known after apply)
+      + member    = "serviceAccount:agents-run@project-13dd82f3-3571-4351-957.iam.gserviceaccount.com"
+      + project   = "project-13dd82f3-3571-4351-957"
+      + role      = "roles/secretmanager.secretAccessor"
+      + secret_id = "agents-litellm-database-url"
+    }
+
+  # module.secrets.google_secret_manager_secret_iam_member.access["litellm-db-password|jobs"] will be created
+  + resource "google_secret_manager_secret_iam_member" "access" {
+      + etag      = (known after apply)
+      + id        = (known after apply)
+      + member    = "serviceAccount:agents-jobs@project-13dd82f3-3571-4351-957.iam.gserviceaccount.com"
+      + project   = "project-13dd82f3-3571-4351-957"
+      + role      = "roles/secretmanager.secretAccessor"
+      + secret_id = "agents-litellm-db-password"
+    }
+
+  # module.secrets.google_secret_manager_secret_iam_member.access["litellm-db-password|run"] will be created
+  + resource "google_secret_manager_secret_iam_member" "access" {
+      + etag      = (known after apply)
+      + id        = (known after apply)
+      + member    = "serviceAccount:agents-run@project-13dd82f3-3571-4351-957.iam.gserviceaccount.com"
+      + project   = "project-13dd82f3-3571-4351-957"
+      + role      = "roles/secretmanager.secretAccessor"
+      + secret_id = "agents-litellm-db-password"
+    }
+
+  # module.secrets.google_secret_manager_secret_iam_member.access["litellm-master-key|run"] will be created
+  + resource "google_secret_manager_secret_iam_member" "access" {
+      + etag      = (known after apply)
+      + id        = (known after apply)
+      + member    = "serviceAccount:agents-run@project-13dd82f3-3571-4351-957.iam.gserviceaccount.com"
+      + project   = "project-13dd82f3-3571-4351-957"
+      + role      = "roles/secretmanager.secretAccessor"
+      + secret_id = "agents-litellm-master-key"
+    }
+
+  # module.secrets.google_secret_manager_secret_iam_member.access["litellm-procurement-key|jobs"] will be created
+  + resource "google_secret_manager_secret_iam_member" "access" {
+      + etag      = (known after apply)
+      + id        = (known after apply)
+      + member    = "serviceAccount:agents-jobs@project-13dd82f3-3571-4351-957.iam.gserviceaccount.com"
+      + project   = "project-13dd82f3-3571-4351-957"
+      + role      = "roles/secretmanager.secretAccessor"
+      + secret_id = "agents-litellm-procurement-key"
+    }
+
+  # module.secrets.google_secret_manager_secret_iam_member.access["litellm-procurement-key|run"] will be created
+  + resource "google_secret_manager_secret_iam_member" "access" {
+      + etag      = (known after apply)
+      + id        = (known after apply)
+      + member    = "serviceAccount:agents-run@project-13dd82f3-3571-4351-957.iam.gserviceaccount.com"
+      + project   = "project-13dd82f3-3571-4351-957"
+      + role      = "roles/secretmanager.secretAccessor"
+      + secret_id = "agents-litellm-procurement-key"
+    }
+
+  # module.secrets.google_secret_manager_secret_iam_member.access["litellm-sales-key|jobs"] will be created
+  + resource "google_secret_manager_secret_iam_member" "access" {
+      + etag      = (known after apply)
+      + id        = (known after apply)
+      + member    = "serviceAccount:agents-jobs@project-13dd82f3-3571-4351-957.iam.gserviceaccount.com"
+      + project   = "project-13dd82f3-3571-4351-957"
+      + role      = "roles/secretmanager.secretAccessor"
+      + secret_id = "agents-litellm-sales-key"
+    }
+
+  # module.secrets.google_secret_manager_secret_iam_member.access["litellm-sales-key|run"] will be created
+  + resource "google_secret_manager_secret_iam_member" "access" {
+      + etag      = (known after apply)
+      + id        = (known after apply)
+      + member    = "serviceAccount:agents-run@project-13dd82f3-3571-4351-957.iam.gserviceaccount.com"
+      + project   = "project-13dd82f3-3571-4351-957"
+      + role      = "roles/secretmanager.secretAccessor"
+      + secret_id = "agents-litellm-sales-key"
+    }
+
+  # module.secrets.google_secret_manager_secret_iam_member.access["metrics-token|run"] will be created
+  + resource "google_secret_manager_secret_iam_member" "access" {
+      + etag      = (known after apply)
+      + id        = (known after apply)
+      + member    = "serviceAccount:agents-run@project-13dd82f3-3571-4351-957.iam.gserviceaccount.com"
+      + project   = "project-13dd82f3-3571-4351-957"
+      + role      = "roles/secretmanager.secretAccessor"
+      + secret_id = "agents-metrics-token"
+    }
+
+  # module.secrets.google_secret_manager_secret_iam_member.access["migration-database-url|jobs"] will be created
+  + resource "google_secret_manager_secret_iam_member" "access" {
+      + etag      = (known after apply)
+      + id        = (known after apply)
+      + member    = "serviceAccount:agents-jobs@project-13dd82f3-3571-4351-957.iam.gserviceaccount.com"
+      + project   = "project-13dd82f3-3571-4351-957"
+      + role      = "roles/secretmanager.secretAccessor"
+      + secret_id = "agents-migration-database-url"
+    }
+
+  # module.secrets.google_secret_manager_secret_iam_member.access["secret-key|jobs"] will be created
+  + resource "google_secret_manager_secret_iam_member" "access" {
+      + etag      = (known after apply)
+      + id        = (known after apply)
+      + member    = "serviceAccount:agents-jobs@project-13dd82f3-3571-4351-957.iam.gserviceaccount.com"
+      + project   = "project-13dd82f3-3571-4351-957"
+      + role      = "roles/secretmanager.secretAccessor"
+      + secret_id = "agents-secret-key"
+    }
+
+  # module.secrets.google_secret_manager_secret_iam_member.access["secret-key|run"] will be created
+  + resource "google_secret_manager_secret_iam_member" "access" {
+      + etag      = (known after apply)
+      + id        = (known after apply)
+      + member    = "serviceAccount:agents-run@project-13dd82f3-3571-4351-957.iam.gserviceaccount.com"
+      + project   = "project-13dd82f3-3571-4351-957"
+      + role      = "roles/secretmanager.secretAccessor"
+      + secret_id = "agents-secret-key"
+    }
+
+  # module.secrets.google_secret_manager_secret_version.this["database-url"] will be created
+  + resource "google_secret_manager_secret_version" "this" {
+      + create_time            = (known after apply)
+      + deletion_policy        = (known after apply)
+      + destroy_time           = (known after apply)
+      + enabled                = true
+      + id                     = (known after apply)
+      + name                   = (known after apply)
+      + project                = (known after apply)
+      + secret                 = (known after apply)
+      + secret_data            = (sensitive value)
+      + secret_data_wo         = (write-only attribute)
+      + secret_data_wo_version = 0
+      + version                = (known after apply)
+    }
+
+  # module.secrets.google_secret_manager_secret_version.this["db-admin-password"] will be created
+  + resource "google_secret_manager_secret_version" "this" {
+      + create_time            = (known after apply)
+      + deletion_policy        = (known after apply)
+      + destroy_time           = (known after apply)
+      + enabled                = true
+      + id                     = (known after apply)
+      + name                   = (known after apply)
+      + project                = (known after apply)
+      + secret                 = (known after apply)
+      + secret_data            = (sensitive value)
+      + secret_data_wo         = (write-only attribute)
+      + secret_data_wo_version = 0
+      + version                = (known after apply)
+    }
+
+  # module.secrets.google_secret_manager_secret_version.this["db-app-password"] will be created
+  + resource "google_secret_manager_secret_version" "this" {
+      + create_time            = (known after apply)
+      + deletion_policy        = (known after apply)
+      + destroy_time           = (known after apply)
+      + enabled                = true
+      + id                     = (known after apply)
+      + name                   = (known after apply)
+      + project                = (known after apply)
+      + secret                 = (known after apply)
+      + secret_data            = (sensitive value)
+      + secret_data_wo         = (write-only attribute)
+      + secret_data_wo_version = 0
+      + version                = (known after apply)
+    }
+
+  # module.secrets.google_secret_manager_secret_version.this["db-migrator-password"] will be created
+  + resource "google_secret_manager_secret_version" "this" {
+      + create_time            = (known after apply)
+      + deletion_policy        = (known after apply)
+      + destroy_time           = (known after apply)
+      + enabled                = true
+      + id                     = (known after apply)
+      + name                   = (known after apply)
+      + project                = (known after apply)
+      + secret                 = (known after apply)
+      + secret_data            = (sensitive value)
+      + secret_data_wo         = (write-only attribute)
+      + secret_data_wo_version = 0
+      + version                = (known after apply)
+    }
+
+  # module.secrets.google_secret_manager_secret_version.this["db-readonly-password"] will be created
+  + resource "google_secret_manager_secret_version" "this" {
+      + create_time            = (known after apply)
+      + deletion_policy        = (known after apply)
+      + destroy_time           = (known after apply)
+      + enabled                = true
+      + id                     = (known after apply)
+      + name                   = (known after apply)
+      + project                = (known after apply)
+      + secret                 = (known after apply)
+      + secret_data            = (sensitive value)
+      + secret_data_wo         = (write-only attribute)
+      + secret_data_wo_version = 0
+      + version                = (known after apply)
+    }
+
+  # module.secrets.google_secret_manager_secret_version.this["demo-password"] will be created
+  + resource "google_secret_manager_secret_version" "this" {
+      + create_time            = (known after apply)
+      + deletion_policy        = (known after apply)
+      + destroy_time           = (known after apply)
+      + enabled                = true
+      + id                     = (known after apply)
+      + name                   = (known after apply)
+      + project                = (known after apply)
+      + secret                 = (known after apply)
+      + secret_data            = (sensitive value)
+      + secret_data_wo         = (write-only attribute)
+      + secret_data_wo_version = 0
+      + version                = (known after apply)
+    }
+
+  # module.secrets.google_secret_manager_secret_version.this["litellm-database-url"] will be created
+  + resource "google_secret_manager_secret_version" "this" {
+      + create_time            = (known after apply)
+      + deletion_policy        = (known after apply)
+      + destroy_time           = (known after apply)
+      + enabled                = true
+      + id                     = (known after apply)
+      + name                   = (known after apply)
+      + project                = (known after apply)
+      + secret                 = (known after apply)
+      + secret_data            = (sensitive value)
+      + secret_data_wo         = (write-only attribute)
+      + secret_data_wo_version = 0
+      + version                = (known after apply)
+    }
+
+  # module.secrets.google_secret_manager_secret_version.this["litellm-db-password"] will be created
+  + resource "google_secret_manager_secret_version" "this" {
+      + create_time            = (known after apply)
+      + deletion_policy        = (known after apply)
+      + destroy_time           = (known after apply)
+      + enabled                = true
+      + id                     = (known after apply)
+      + name                   = (known after apply)
+      + project                = (known after apply)
+      + secret                 = (known after apply)
+      + secret_data            = (sensitive value)
+      + secret_data_wo         = (write-only attribute)
+      + secret_data_wo_version = 0
+      + version                = (known after apply)
+    }
+
+  # module.secrets.google_secret_manager_secret_version.this["litellm-master-key"] will be created
+  + resource "google_secret_manager_secret_version" "this" {
+      + create_time            = (known after apply)
+      + deletion_policy        = (known after apply)
+      + destroy_time           = (known after apply)
+      + enabled                = true
+      + id                     = (known after apply)
+      + name                   = (known after apply)
+      + project                = (known after apply)
+      + secret                 = (known after apply)
+      + secret_data            = (sensitive value)
+      + secret_data_wo         = (write-only attribute)
+      + secret_data_wo_version = 0
+      + version                = (known after apply)
+    }
+
+  # module.secrets.google_secret_manager_secret_version.this["litellm-procurement-key"] will be created
+  + resource "google_secret_manager_secret_version" "this" {
+      + create_time            = (known after apply)
+      + deletion_policy        = (known after apply)
+      + destroy_time           = (known after apply)
+      + enabled                = true
+      + id                     = (known after apply)
+      + name                   = (known after apply)
+      + project                = (known after apply)
+      + secret                 = (known after apply)
+      + secret_data            = (sensitive value)
+      + secret_data_wo         = (write-only attribute)
+      + secret_data_wo_version = 0
+      + version                = (known after apply)
+    }
+
+  # module.secrets.google_secret_manager_secret_version.this["litellm-sales-key"] will be created
+  + resource "google_secret_manager_secret_version" "this" {
+      + create_time            = (known after apply)
+      + deletion_policy        = (known after apply)
+      + destroy_time           = (known after apply)
+      + enabled                = true
+      + id                     = (known after apply)
+      + name                   = (known after apply)
+      + project                = (known after apply)
+      + secret                 = (known after apply)
+      + secret_data            = (sensitive value)
+      + secret_data_wo         = (write-only attribute)
+      + secret_data_wo_version = 0
+      + version                = (known after apply)
+    }
+
+  # module.secrets.google_secret_manager_secret_version.this["metrics-token"] will be created
+  + resource "google_secret_manager_secret_version" "this" {
+      + create_time            = (known after apply)
+      + deletion_policy        = (known after apply)
+      + destroy_time           = (known after apply)
+      + enabled                = true
+      + id                     = (known after apply)
+      + name                   = (known after apply)
+      + project                = (known after apply)
+      + secret                 = (known after apply)
+      + secret_data            = (sensitive value)
+      + secret_data_wo         = (write-only attribute)
+      + secret_data_wo_version = 0
+      + version                = (known after apply)
+    }
+
+  # module.secrets.google_secret_manager_secret_version.this["migration-database-url"] will be created
+  + resource "google_secret_manager_secret_version" "this" {
+      + create_time            = (known after apply)
+      + deletion_policy        = (known after apply)
+      + destroy_time           = (known after apply)
+      + enabled                = true
+      + id                     = (known after apply)
+      + name                   = (known after apply)
+      + project                = (known after apply)
+      + secret                 = (known after apply)
+      + secret_data            = (sensitive value)
+      + secret_data_wo         = (write-only attribute)
+      + secret_data_wo_version = 0
+      + version                = (known after apply)
+    }
+
+  # module.secrets.google_secret_manager_secret_version.this["secret-key"] will be created
+  + resource "google_secret_manager_secret_version" "this" {
+      + create_time            = (known after apply)
+      + deletion_policy        = (known after apply)
+      + destroy_time           = (known after apply)
+      + enabled                = true
+      + id                     = (known after apply)
+      + name                   = (known after apply)
+      + project                = (known after apply)
+      + secret                 = (known after apply)
+      + secret_data            = (sensitive value)
+      + secret_data_wo         = (write-only attribute)
+      + secret_data_wo_version = 0
+      + version                = (known after apply)
+    }
+
+  # module.services.google_project_service.this["artifactregistry.googleapis.com"] will be created
+  + resource "google_project_service" "this" {
+      + deletion_policy    = "DELETE"
+      + disable_on_destroy = false
+      + id                 = (known after apply)
+      + project            = "project-13dd82f3-3571-4351-957"
+      + service            = "artifactregistry.googleapis.com"
+    }
+
+  # module.services.google_project_service.this["billingbudgets.googleapis.com"] will be created
+  + resource "google_project_service" "this" {
+      + deletion_policy    = "DELETE"
+      + disable_on_destroy = false
+      + id                 = (known after apply)
+      + project            = "project-13dd82f3-3571-4351-957"
+      + service            = "billingbudgets.googleapis.com"
+    }
+
+  # module.services.google_project_service.this["cloudscheduler.googleapis.com"] will be created
+  + resource "google_project_service" "this" {
+      + deletion_policy    = "DELETE"
+      + disable_on_destroy = false
+      + id                 = (known after apply)
+      + project            = "project-13dd82f3-3571-4351-957"
+      + service            = "cloudscheduler.googleapis.com"
+    }
+
+  # module.services.google_project_service.this["iam.googleapis.com"] will be created
+  + resource "google_project_service" "this" {
+      + deletion_policy    = "DELETE"
+      + disable_on_destroy = false
+      + id                 = (known after apply)
+      + project            = "project-13dd82f3-3571-4351-957"
+      + service            = "iam.googleapis.com"
+    }
+
+  # module.services.google_project_service.this["logging.googleapis.com"] will be created
+  + resource "google_project_service" "this" {
+      + deletion_policy    = "DELETE"
+      + disable_on_destroy = false
+      + id                 = (known after apply)
+      + project            = "project-13dd82f3-3571-4351-957"
+      + service            = "logging.googleapis.com"
+    }
+
+  # module.services.google_project_service.this["monitoring.googleapis.com"] will be created
+  + resource "google_project_service" "this" {
+      + deletion_policy    = "DELETE"
+      + disable_on_destroy = false
+      + id                 = (known after apply)
+      + project            = "project-13dd82f3-3571-4351-957"
+      + service            = "monitoring.googleapis.com"
+    }
+
+  # module.services.google_project_service.this["run.googleapis.com"] will be created
+  + resource "google_project_service" "this" {
+      + deletion_policy    = "DELETE"
+      + disable_on_destroy = false
+      + id                 = (known after apply)
+      + project            = "project-13dd82f3-3571-4351-957"
+      + service            = "run.googleapis.com"
+    }
+
+  # module.services.google_project_service.this["secretmanager.googleapis.com"] will be created
+  + resource "google_project_service" "this" {
+      + deletion_policy    = "DELETE"
+      + disable_on_destroy = false
+      + id                 = (known after apply)
+      + project            = "project-13dd82f3-3571-4351-957"
+      + service            = "secretmanager.googleapis.com"
+    }
+
+  # module.services.google_project_service.this["sqladmin.googleapis.com"] will be created
+  + resource "google_project_service" "this" {
+      + deletion_policy    = "DELETE"
+      + disable_on_destroy = false
+      + id                 = (known after apply)
+      + project            = "project-13dd82f3-3571-4351-957"
+      + service            = "sqladmin.googleapis.com"
+    }
+
+  # module.services.google_project_service.this["storage.googleapis.com"] will be created
+  + resource "google_project_service" "this" {
+      + deletion_policy    = "DELETE"
+      + disable_on_destroy = false
+      + id                 = (known after apply)
+      + project            = "project-13dd82f3-3571-4351-957"
+      + service            = "storage.googleapis.com"
+    }
+
+Plan: 88 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + data_bucket         = "project-13dd82f3-3571-4351-957-agents-data"
+  + foundry_secret      = "agents-foundry-api-key"
+  + registry            = "asia-south1-docker.pkg.dev/project-13dd82f3-3571-4351-957/agents"
+  + sql_connection_name = (known after apply)
+  + url                 = (known after apply)
+
+─────────────────────────────────────────────────────────────────────────────
+
+Saved the plan to: prod.tfplan
+
+To perform exactly these actions, run the following command to apply:
+    terraform apply "prod.tfplan"

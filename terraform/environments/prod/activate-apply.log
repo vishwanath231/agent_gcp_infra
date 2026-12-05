@@ -1,0 +1,27 @@
+google_monitoring_notification_channel.ops[0]: Creating...
+module.job_migrate[0].google_cloud_run_v2_job.this: Modifying... [id=projects/project-13dd82f3-3571-4351-957/locations/asia-south1/jobs/agents-migrate]
+module.job_ops_check[0].google_cloud_run_v2_job.this: Modifying... [id=projects/project-13dd82f3-3571-4351-957/locations/asia-south1/jobs/agents-ops-check]
+module.app[0].google_cloud_run_v2_service.this: Modifying... [id=projects/project-13dd82f3-3571-4351-957/locations/asia-south1/services/agents]
+module.job_ops_check[0].google_cloud_run_v2_job.this: Modifications complete after 2s [id=projects/project-13dd82f3-3571-4351-957/locations/asia-south1/jobs/agents-ops-check]
+google_monitoring_notification_channel.ops[0]: Creation complete after 2s [id=projects/project-13dd82f3-3571-4351-957/notificationChannels/18395550663768003028]
+google_monitoring_alert_policy.ops_check_failed[0]: Creating...
+module.job_migrate[0].google_cloud_run_v2_job.this: Modifications complete after 2s [id=projects/project-13dd82f3-3571-4351-957/locations/asia-south1/jobs/agents-migrate]
+google_monitoring_alert_policy.ops_check_failed[0]: Creation complete after 3s [id=projects/project-13dd82f3-3571-4351-957/alertPolicies/13320263867888057188]
+module.app[0].google_cloud_run_v2_service.this: Still modifying... [id=projects/project-13dd82f3-3571-4351-957/locations/asia-south1/services/agents, 00m10s elapsed]
+module.app[0].google_cloud_run_v2_service.this: Still modifying... [id=projects/project-13dd82f3-3571-4351-957/locations/asia-south1/services/agents, 00m20s elapsed]
+module.app[0].google_cloud_run_v2_service.this: Still modifying... [id=projects/project-13dd82f3-3571-4351-957/locations/asia-south1/services/agents, 00m30s elapsed]
+module.app[0].google_cloud_run_v2_service.this: Still modifying... [id=projects/project-13dd82f3-3571-4351-957/locations/asia-south1/services/agents, 00m40s elapsed]
+module.app[0].google_cloud_run_v2_service.this: Still modifying... [id=projects/project-13dd82f3-3571-4351-957/locations/asia-south1/services/agents, 00m50s elapsed]
+module.app[0].google_cloud_run_v2_service.this: Still modifying... [id=projects/project-13dd82f3-3571-4351-957/locations/asia-south1/services/agents, 01m00s elapsed]
+module.app[0].google_cloud_run_v2_service.this: Still modifying... [id=projects/project-13dd82f3-3571-4351-957/locations/asia-south1/services/agents, 01m10s elapsed]
+module.app[0].google_cloud_run_v2_service.this: Modifications complete after 1m14s [id=projects/project-13dd82f3-3571-4351-957/locations/asia-south1/services/agents]
+
+Apply complete! Resources: 2 added, 3 changed, 0 destroyed.
+
+Outputs:
+
+data_bucket = "project-13dd82f3-3571-4351-957-agents-data"
+foundry_secret = "agents-foundry-api-key"
+registry = "asia-south1-docker.pkg.dev/project-13dd82f3-3571-4351-957/agents"
+sql_connection_name = "project-13dd82f3-3571-4351-957:asia-south1:agents-pg"
+url = "https://agents-hcnt2ze6ia-el.a.run.app"
