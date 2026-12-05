@@ -9,6 +9,8 @@ FROM postgres:18-alpine
 COPY --from=initdb 01-roles-and-databases.sh /dbinit/backend/
 COPY --from=gwscripts init-litellm-db.sh init-litellm-db.sql /dbinit/gateway/
 COPY db-init.sh /dbinit/db-init.sh
+# A Windows checkout (core.autocrlf) gives the scripts CRLF endings, which sh rejects ("set: illegal option -").
+RUN sed -i 's/\r$//' /dbinit/db-init.sh /dbinit/backend/*.sh /dbinit/gateway/*.sh /dbinit/gateway/*.sql
 
 # Cloud SQL's admin is not a superuser, and naming SUPERUSER/REPLICATION in ALTER ROLE needs one even when nothing
 # changes. Drop those two words from the gateway script's ALTER ROLE line (CREATE ROLE keeps them; the role is still

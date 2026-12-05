@@ -242,6 +242,7 @@ module "app" {
   max_instances         = 1
   request_timeout       = "3600s" # the notifications stream (SSE) stays open up to 1 h
   cpu_always_on         = var.cpu_always_on
+  startup_cpu_boost     = var.startup_cpu_boost
   cloudsql_connection   = module.database.connection_name
   gcs_volumes = {
     data = {

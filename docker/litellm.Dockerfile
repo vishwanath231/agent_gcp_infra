@@ -9,5 +9,10 @@ FROM ghcr.io/berriai/litellm:v1.112.1@sha256:2a7674629d3fe9307c7906a2d72488de6a8
 COPY config.yaml keys.yaml /etc/litellm/
 COPY scripts/ /etc/litellm/scripts/
 COPY --from=infra litellm-cloudrun.sh /etc/litellm/litellm-cloudrun.sh
+# A Windows checkout (core.autocrlf) gives the scripts CRLF endings, which sh rejects: normalise them to LF.
+# The base image runs as 65532 (non-root): switch to root only for this step, then back to the same user.
+USER root
+RUN sed -i 's/\r$//' /etc/litellm/litellm-cloudrun.sh /etc/litellm/scripts/*.sh
+USER 65532:65532
 
 ENTRYPOINT ["sh", "/etc/litellm/litellm-cloudrun.sh"]
