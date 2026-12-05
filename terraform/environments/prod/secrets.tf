@@ -10,6 +10,7 @@ locals {
     "db-readonly-password",
     "litellm-db-password",
     "demo-password",
+    "metrics-token",
   ])
   gateway_keys = toset(["litellm-master-key", "litellm-sales-key", "litellm-procurement-key"])
   derived      = toset(["database-url", "migration-database-url", "litellm-database-url"])
@@ -62,6 +63,7 @@ module "secrets" {
     "secret-key"              = ["run", "jobs"]
     "database-url"            = ["run", "jobs"]
     "demo-password"           = ["run"]
+    "metrics-token"           = ["run"]
     "litellm-sales-key"       = ["run"]
     "litellm-procurement-key" = ["run"]
     "litellm-master-key"      = ["run"]

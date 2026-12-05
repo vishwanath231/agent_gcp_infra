@@ -16,6 +16,8 @@
 
 locals {
   deploy = var.image_tag != ""
+  # Live profiles (pilot/production) refuse demo data and the shared demo password at start-up: never mount it there.
+  live_profile = contains(["pilot", "production"], var.app_env)
 
   image = {
     frontend = "${local.registry_url}/agent-frontend:${var.image_tag}"
@@ -38,8 +40,10 @@ locals {
     MAIL_MODE           = "simulator"
     ALLOW_EXTERNAL_SEND = "false"
     ERP_MODE            = "fixture"
-    RUN_WORKERS         = "true"
-    RUN_SCHEDULER       = "true"
+    # ERP is not applicable (standalone master data); the acknowledgement covers the simulated peer agents
+    ALLOW_SIMULATED_INTEGRATIONS = tostring(var.allow_simulated_integrations)
+    RUN_WORKERS                  = "true"
+    RUN_SCHEDULER                = "true"
     # db-f1-micro allows 25 connections; during a deploy the old and the new revision both hold a pool
     DATABASE_POOL_SIZE    = "4"
     DATABASE_MAX_OVERFLOW = "2"
@@ -160,13 +164,13 @@ module "app" {
       memory        = var.backend_resources.memory
       env           = local.backend_env
       volume_mounts = { cloudsql = "/cloudsql", data = "/data" }
-      secret_env = {
+      secret_env = merge({
         SECRET_KEY                  = local.sid["secret-key"]
         DATABASE_URL                = local.sid["database-url"]
-        DEMO_PASSWORD               = local.sid["demo-password"]
+        METRICS_TOKEN               = local.sid["metrics-token"]
         LITELLM_SALES_API_KEY       = local.sid["litellm-sales-key"]
         LITELLM_PROCUREMENT_API_KEY = local.sid["litellm-procurement-key"]
-      }
+      }, local.live_profile ? {} : { DEMO_PASSWORD = local.sid["demo-password"] })
       startup_probe = {
         port              = 8000
         http_path         = "/readyz"

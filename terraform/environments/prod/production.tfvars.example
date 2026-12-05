@@ -1,0 +1,47 @@
+# PRODUCTION values (prepared 05-Dec-2026, NOT APPLIED). Use a DEDICATED GCP project and state prefix for production,
+# never the trial/demo project: copy this file to terraform.tfvars in a fresh checkout configured for that project
+# (docs: agent-backend/docs/operations/production-deployment.md). No secrets here: they are generated into Secret Manager.
+
+project_id = "OWNER-INPUT-dedicated-production-project"
+region     = "asia-south1"
+
+# Microsoft Foundry (or switch the gateway to Anthropic) - owner input
+foundry_resource       = "OWNER-INPUT"
+claude_fast_model      = "claude-haiku-5-5"
+claude_standard_model  = "claude-sonnet-5-5"
+claude_reasoning_model = "claude-sonnet-5-5"
+
+# Live profile: no demo users, no demo password, no fixture data. First users: scripts/manage_users.py; master data:
+# the Master Data import templates. The app refuses to start on synthetic master data.
+app_env        = "production"
+seed_demo_data = false
+# Required by the app in production (AG-03/05/08 simulated). Leave false until the owner accepts it in writing.
+allow_simulated_integrations = false
+
+# Dedicated production database (owner to confirm size/cost): not the shared-core db-f1-micro of the trial.
+db_tier                = "db-custom-1-3840"
+db_pitr                = true
+db_deletion_protection = true
+
+# Background work (workers, scheduler, lease recovery, SLA) must not pause when nobody is connected.
+cpu_always_on = true
+
+# Monthly budget alert in INR - owner input
+budget_inr = 0
+
+# Restricted model keys and limits (values for keys.yaml; owner to confirm amounts)
+gateway_env = {
+  LLM_GATEWAY_DAILY_BUDGET_USD     = "25"
+  LLM_SALES_DAILY_BUDGET_USD       = "10"
+  LLM_PROCUREMENT_DAILY_BUDGET_USD = "10"
+  LLM_AGENT_KEY_TTL                = "90d"
+}
+
+backend_env = {
+  LLM_DAILY_BUDGET_INR = "2000"
+  WORKER_COUNT         = "2"
+  # Mailbox (owner input after consent): OUTLOOK_ENABLED, OUTLOOK_CLIENT_ID, OUTLOOK_EMAIL, OUTLOOK_REDIRECT_URI
+  # (https://<console domain>/auth/outlook/callback); OUTLOOK_CLIENT_SECRET belongs in Secret Manager.
+  # External sending stays off: MAIL_MODE=simulator, ALLOW_EXTERNAL_SEND=false (enable only with
+  # EXTERNAL_SEND_AUTHORIZATION=<written approval reference> and MAIL_ALLOWED_RECIPIENTS).
+}

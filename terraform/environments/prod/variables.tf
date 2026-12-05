@@ -51,7 +51,7 @@ variable "db_deletion_protection" {
 
 # ------------------------------------------------------------------ application
 variable "app_env" {
-  description = "APP_ENV of the backend: demo (allows demo users) or production"
+  description = "APP_ENV of the backend: demo (allows demo users), pilot or production (live profiles: no demo data or demo password)"
   type        = string
   default     = "demo"
 }
@@ -60,6 +60,12 @@ variable "seed_demo_data" {
   description = "Load demo users + fixture masters at start-up (refused by the app when app_env = production)"
   type        = bool
   default     = true
+}
+
+variable "allow_simulated_integrations" {
+  description = "pilot/production only start when true: AG-03/05/08 are simulated agents and the PO ERP reference is a placeholder (ERP is not applicable). Owner acceptance required"
+  type        = bool
+  default     = false
 }
 
 variable "backend_env" {
