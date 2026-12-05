@@ -11,6 +11,14 @@ resource "google_storage_bucket" "this" {
     enabled = var.versioning
   }
 
+  # null = Google's default (deleted objects recoverable for 7 days, and billed); 0 = deletion is immediate
+  dynamic "soft_delete_policy" {
+    for_each = var.soft_delete_days == null ? [] : [1]
+    content {
+      retention_duration_seconds = var.soft_delete_days * 86400
+    }
+  }
+
   dynamic "lifecycle_rule" {
     for_each = var.versioning ? [1] : []
     content {

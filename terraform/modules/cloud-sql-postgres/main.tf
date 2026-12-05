@@ -21,14 +21,24 @@ resource "google_sql_database_instance" "this" {
       ssl_mode     = "ENCRYPTED_ONLY"
     }
 
+    # backups_enabled = false: no automated backups, no point-in-time recovery (it needs backups), nothing retained.
     backup_configuration {
-      enabled                        = true
-      start_time                     = var.backup_start_time
-      point_in_time_recovery_enabled = var.pitr_enabled
-      transaction_log_retention_days = var.pitr_enabled ? 7 : null
-      backup_retention_settings {
-        retained_backups = var.backups_retained
+      enabled                        = var.backups_enabled
+      start_time                     = var.backups_enabled ? var.backup_start_time : null
+      point_in_time_recovery_enabled = var.backups_enabled && var.pitr_enabled
+      transaction_log_retention_days = var.backups_enabled && var.pitr_enabled ? 7 : null
+      dynamic "backup_retention_settings" {
+        for_each = var.backups_enabled ? [1] : []
+        content {
+          retained_backups = var.backups_retained
+        }
       }
+    }
+
+    # Backup taken when the instance is deleted: off unless asked for.
+    final_backup_config {
+      enabled        = var.final_backup_enabled
+      retention_days = var.final_backup_enabled ? var.final_backup_retention_days : null
     }
 
     maintenance_window {

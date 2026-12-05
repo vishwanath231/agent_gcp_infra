@@ -1,47 +1,64 @@
-# PRODUCTION values (prepared 05-Dec-2026, NOT APPLIED). Use a DEDICATED GCP project and state prefix for production,
-# never the trial/demo project: copy this file to terraform.tfvars in a fresh checkout configured for that project
-# (docs: agent-backend/docs/operations/production-deployment.md). No secrets here: they are generated into Secret Manager.
+# PRODUCTION values for the 15-day run (owner decision 06-Dec-2026: 15 days of operation, no backups, minimum cost, then
+# full decommissioning; supersedes the 05-Dec values). No secrets here: they are generated into Secret Manager; the
+# Foundry key is entered with `make foundry-key` and never enters the Terraform state. Use a DEDICATED project.
+# Copy to terraform.tfvars in the production checkout; replace every OWNER-INPUT value.
 
-project_id = "OWNER-INPUT-dedicated-production-project"
-region     = "asia-south1"
+project_id = "OWNER-INPUT-production-project-id"
+region     = "asia-south1" # Mumbai (Cloud Run Tier 1 pricing)
 
-# Microsoft Foundry (or switch the gateway to Anthropic) - owner input
-foundry_resource       = "OWNER-INPUT"
-claude_fast_model      = "claude-haiku-5-5"
-claude_standard_model  = "claude-sonnet-5-5"
-claude_reasoning_model = "claude-sonnet-5-5"
+# Microsoft Foundry through LiteLLM (resource NAME and DEPLOYMENT names). Only Haiku 5.5 and Sonnet 5.5 are used.
+foundry_resource       = "OWNER-INPUT-foundry-resource-name"
+claude_fast_model      = "OWNER-INPUT-haiku-deployment-name"
+claude_standard_model  = "OWNER-INPUT-sonnet-deployment-name"
+claude_reasoning_model = "OWNER-INPUT-sonnet-deployment-name"
 
-# Live profile: no demo users, no demo password, no fixture data. First users: scripts/manage_users.py; master data:
-# the Master Data import templates. The app refuses to start on synthetic master data.
+# Live profile: no demo users, no demo password, no fixture data (the app refuses synthetic master data at start-up).
 app_env        = "production"
 seed_demo_data = false
-# Required by the app in production (AG-03/05/08 simulated). Leave false until the owner accepts it in writing.
+# Production starts only when true: AG-03/05/08 are simulated agents computing from the maintained master data
+# (ERP is not applicable). Set true only with the owner's written acceptance (part of the deployment approval).
 allow_simulated_integrations = false
 
-# Dedicated production database (owner to confirm size/cost): not the shared-core db-f1-micro of the trial.
-db_tier                = "db-custom-1-3840"
-db_pitr                = true
+# Lowest Cloud SQL tier (shared vCPU, 0.6 GB, 25 connections; no Cloud SQL SLA). NO backups and NO point-in-time
+# recovery (owner accepts the risk), no final backup at deletion. Deletion protection stays on while operating.
+db_tier                = "db-f1-micro"
+db_backups_enabled     = false
+db_pitr                = false
 db_deletion_protection = true
+# Application files: no previous versions, no soft-delete copies (deleted means deleted, also at teardown).
+data_bucket_versions = false
 
-# Background work (workers, scheduler, lease recovery, SLA) must not pause when nobody is connected.
-cpu_always_on = true
+# One instance (min = max = 1), CPU always allocated (instance-based billing): workers, scheduler, lease recovery and
+# the gateway's spend-log writes never pause. nginx needs a quarter vCPU; backend and gateway keep a full one (the
+# gateway holds ~1.1 GiB at idle).
+cpu_always_on      = true
+frontend_resources = { cpu = "0.25", memory = "256Mi" }
+backend_resources  = { cpu = "1", memory = "1Gi" }
+gateway_resources  = { cpu = "1", memory = "1536Mi" }
 
-# Monthly budget alert in INR - owner input
-budget_inr = 0
+# Google Cloud budget alert: INR 7,000 for the whole run (fixed period: deployment day to day 15 + 1 for the
+# teardown), alerts at 50 %, 80 %, 100 % of actual spend. Alerts only, never a cap.
+budget_inr        = 7000
+budget_thresholds = [0.5, 0.8, 1.0]
+budget_start_date = "OWNER-INPUT-YYYY-MM-DD" # deployment day
+budget_end_date   = "OWNER-INPUT-YYYY-MM-DD" # deployment day + 15
 
-# Restricted model keys and limits (values for keys.yaml; owner to confirm amounts)
+# Daily operations check (Cloud Run job, 08:30 IST). Optional e-mail when it reports alerts; empty = job history only.
+ops_check_schedule = "30 8 * * *"
+alert_email        = ""
+
+# Model spend. Paid model calls stay DISABLED until separately authorised: the app's daily cap is 0, so every model call
+# is refused by the app before reaching the gateway. Activation (Azure budget INR 5,000/month): LLM_DAILY_BUDGET_INR =
+# "166" and the gateway caps below (USD/day; hard limits enforced by the gateway, unlike budget alerts).
 gateway_env = {
-  LLM_GATEWAY_DAILY_BUDGET_USD     = "25"
-  LLM_SALES_DAILY_BUDGET_USD       = "10"
-  LLM_PROCUREMENT_DAILY_BUDGET_USD = "10"
+  LLM_GATEWAY_DAILY_BUDGET_USD     = "2"
+  LLM_SALES_DAILY_BUDGET_USD       = "1"
+  LLM_PROCUREMENT_DAILY_BUDGET_USD = "1"
   LLM_AGENT_KEY_TTL                = "90d"
 }
-
 backend_env = {
-  LLM_DAILY_BUDGET_INR = "2000"
+  LLM_DAILY_BUDGET_INR = "0"
   WORKER_COUNT         = "2"
-  # Mailbox (owner input after consent): OUTLOOK_ENABLED, OUTLOOK_CLIENT_ID, OUTLOOK_EMAIL, OUTLOOK_REDIRECT_URI
-  # (https://<console domain>/auth/outlook/callback); OUTLOOK_CLIENT_SECRET belongs in Secret Manager.
-  # External sending stays off: MAIL_MODE=simulator, ALLOW_EXTERNAL_SEND=false (enable only with
-  # EXTERNAL_SEND_AUTHORIZATION=<written approval reference> and MAIL_ALLOWED_RECIPIENTS).
+  # Mailbox stays off (OUTLOOK_ENABLED unset = false); external sending stays off (MAIL_MODE=simulator,
+  # ALLOW_EXTERNAL_SEND=false are fixed in app.tf). Activation needs separate written authorisation.
 }

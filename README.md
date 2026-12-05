@@ -14,8 +14,9 @@ Browser ──HTTPS──▶ https://agents-<hash>.asia-south1.run.app
                           │ /cloudsql socket          │ /data volume
                    Cloud SQL PostgreSQL 18      Cloud Storage bucket
                    (db-f1-micro, no open IPs)
-Cloud Run jobs: agents-dbinit (roles, databases), agents-migrate (alembic upgrade head)
-Secret Manager (all secrets) · Artifact Registry (images) · Budget alert (INR)
+Cloud Run jobs: agents-dbinit (roles, databases), agents-migrate (alembic upgrade head),
+                agents-ops-check (daily read-only check, started by Cloud Scheduler)
+Secret Manager (all secrets) · Artifact Registry (images) · Budget alert (INR) · optional ops-check e-mail alert
 ```
 
 ## Layout
@@ -43,7 +44,7 @@ gcp-infra/
         └── prod/                 # the production environment (state: <prefix>/prod)
             ├── main.tf           #   foundation: APIs, registry, identities, database, bucket, budget
             ├── secrets.tf        #   generated passwords/keys, connection URLs, who may read what
-            ├── app.tf            #   jobs + the 3-container service
+            ├── app.tf            #   jobs, ops-check schedule and alert, the 3-container service
             ├── variables.tf · outputs.tf · versions.tf
             └── terraform.tfvars  #   this environment's values (no secrets)
 ```
@@ -65,9 +66,10 @@ gcloud, Terraform ≥ 1.9, Docker Desktop (running), GNU Make, and Git for Windo
 | Console URL | `make url` |
 | Seeded users' password (`app_env = "demo"`) | `make demo-password` |
 | Recent logs | `make logs` |
+| Operations check now | `make ops-check` (also runs daily from Cloud Scheduler) |
 | Check Terraform | `make validate` (`make fmt` to fix formatting) |
 | Rotate the Foundry key | `make foundry-key`, then `make deploy` |
-| **End of the trial** | `make destroy` (asks for the project id, then deletes everything including the database) |
+| **End of the run** | `make destroy` (confirms retention/authorisation and the project id, then deletes everything including the database), `make destroy-state`, `make leftovers` |
 
 Add `AUTO=1` to skip Terraform's confirmation prompts.
 
@@ -95,3 +97,15 @@ offers no other way to create the first login, so nobody could sign in. Switch t
 - **Budget:** a monthly alert at `budget_inr` (default ₹5,000), with e-mails at 50/90/100% and at a 100% forecast.
   Alerts only: nothing is stopped automatically.
 - **Larger setup:** `db_tier = "db-custom-1-3840"`, `db_pitr = true`, `cpu_always_on = true`.
+
+## 15-day production run (production.tfvars.example, owner decision 06-Dec-2026)
+
+- `cpu_always_on = true`: instance-based billing, one instance. Containers are frontend 0.25 vCPU / 256 MiB, backend
+  1 / 1 GiB and gateway 1 / 1.5 GiB.
+- `db_tier = "db-f1-micro"`, `db_backups_enabled = false` (no backups, no PITR; no final backup at deletion) and
+  deletion protection on.
+- `data_bucket_versions = false`: no object versions or soft-delete copies of application files.
+- Budget INR 7,000 for the fixed period `budget_start_date`..`budget_end_date`, with actual-spend alerts at 50/80/100%.
+- Estimated about INR 6,400 for 15 days before taxes.
+- Evaluation, cost basis and the day-15 decommissioning procedure: agent-backend
+  `docs/operations/production-deployment.md` §5.

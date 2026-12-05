@@ -28,13 +28,13 @@ APP_REPOS := ..
 PLATFORM  := --platform linux/amd64
 
 .PHONY: help login bootstrap init plan infra foundry-key check-foundry-key build push jobs dbinit migrate deploy \
-        release first-release url logs demo-password check-tag destroy fmt validate
+        release first-release url logs demo-password ops-check check-tag destroy destroy-state leftovers fmt validate
 
 help:
 	@echo "First time:   make login bootstrap init infra foundry-key first-release"
 	@echo "Every update: make release            (build, push, migrate, deploy)"
-	@echo "Other:        make plan | url | logs | demo-password | migrate | fmt | validate"
-	@echo "End of trial: make destroy            (deletes everything, including the database)"
+	@echo "Other:        make plan | url | logs | ops-check | demo-password | migrate | fmt | validate"
+	@echo "End of run:   make destroy destroy-state leftovers   (deletes everything, including the database)"
 	@echo "Add AUTO=1 to skip Terraform's yes/no prompts.   project=$(PROJECT) region=$(REGION) tag=$(TAG)"
 
 # ---------------------------------------------------------------- one-time setup
@@ -52,7 +52,7 @@ bootstrap:
 	  gcloud storage buckets create gs://$(STATE_BUCKET) --project $(PROJECT) --location $(REGION) \
 	    --uniform-bucket-level-access --public-access-prevention
 	fi
-	gcloud storage buckets update gs://$(STATE_BUCKET) --versioning
+	gcloud storage buckets update gs://$(STATE_BUCKET) --versioning --clear-soft-delete
 
 init:
 	$(TF) init -backend-config="bucket=$(STATE_BUCKET)" -backend-config="prefix=$(PREFIX)/prod"
@@ -141,17 +141,40 @@ logs:
 	gcloud logging read 'resource.type="cloud_run_revision" AND resource.labels.service_name="$(PREFIX)"' \
 	  --project $(PROJECT) --limit 100 --freshness 1h --format='value(timestamp,labels.container_name,textPayload,jsonPayload.message)'
 
+# Runs the daily operations check now (also scheduled by Cloud Scheduler) and prints its result
+ops-check:
+	gcloud run jobs execute $(PREFIX)-ops-check --region $(REGION) --project $(PROJECT) --wait || true
+	gcloud logging read 'resource.type="cloud_run_job" AND resource.labels.job_name="$(PREFIX)-ops-check"' \
+	  --project $(PROJECT) --limit 30 --freshness 15m --order asc --format='value(textPayload)'
+
 demo-password:
 	@gcloud secrets versions access latest --secret $(PREFIX)-demo-password --project $(PROJECT); echo
 
-# ---------------------------------------------------------------- end of the trial
-# Deletes the service, jobs, database (and its backups), data bucket, images and secrets. Keeps only the Terraform state
-# bucket (a few KB); delete it afterwards with: gcloud storage rm -r gs://$(STATE_BUCKET)
+# ---------------------------------------------------------------- end of the run (irreversible)
+# Deletes the service, jobs, scheduler, database, data bucket, images, secrets, budget and alert. No backup exists and
+# none is taken. Keeps only the Terraform state bucket: `make destroy-state` afterwards, then `make leftovers`.
 destroy:
-	printf 'This deletes EVERYTHING, including the database and its backups. Type the project id to confirm: '
+	printf 'Business records needed for retention exported, and deletion authorised in writing? (yes/no): '
+	read -r ok
+	test "$$ok" = "yes" || { echo "aborted: confirm retention and deletion authorisation first"; exit 1; }
+	printf 'This deletes EVERYTHING, including the database (there are no backups). Type the project id to confirm: '
 	read -r ans
 	test "$$ans" = "$(PROJECT)" || { echo "aborted"; exit 1; }
 	$(TF) apply -auto-approve -var image_tag=$(TAG) -var db_deletion_protection=false \
 	  -target=module.database -target=module.data_bucket
 	$(TF) destroy -auto-approve -var image_tag=$(TAG) -var db_deletion_protection=false
 	rm -f $(TAG_FILE)
+
+# After `make destroy`: the Terraform state bucket (all versions)
+destroy-state:
+	printf 'Delete the Terraform state bucket gs://$(STATE_BUCKET)? Type the project id to confirm: '
+	read -r ans
+	test "$$ans" = "$(PROJECT)" || { echo "aborted"; exit 1; }
+	gcloud storage rm -r --all-versions gs://$(STATE_BUCKET) --project $(PROJECT)
+
+# Read-only: anything billable left in the project (every list should be empty)
+leftovers:
+	for c in "run services list --region $(REGION)" "run jobs list --region $(REGION)" \
+	  "scheduler jobs list --location $(REGION)" "sql instances list" "sql backups list --instance=-" \
+	  "storage buckets list" "artifacts repositories list --location $(REGION)" "secrets list"; do \
+	  echo "== gcloud $$c"; gcloud $$c --project $(PROJECT) || true; done

@@ -43,6 +43,24 @@ variable "disk_size_gb" {
   default     = 10
 }
 
+variable "backups_enabled" {
+  description = "Automated daily backups. false = none at all (point-in-time recovery is then off too)"
+  type        = bool
+  default     = true
+}
+
+variable "final_backup_enabled" {
+  description = "Take a backup when the instance is deleted"
+  type        = bool
+  default     = false
+}
+
+variable "final_backup_retention_days" {
+  description = "Days a final backup is kept (only when final_backup_enabled)"
+  type        = number
+  default     = 30
+}
+
 variable "pitr_enabled" {
   description = "Point-in-time recovery (keeps 7 days of transaction logs)"
   type        = bool
