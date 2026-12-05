@@ -22,6 +22,12 @@ variable "noncurrent_retention_days" {
   default     = 30
 }
 
+variable "soft_delete_days" {
+  description = "Days deleted objects stay recoverable (null = Google's default of 7, 0 = off)"
+  type        = number
+  default     = null
+}
+
 variable "force_destroy" {
   description = "Allow Terraform to delete the bucket while it still has objects"
   type        = bool

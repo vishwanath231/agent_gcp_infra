@@ -1,4 +1,4 @@
-# Application: 2 Cloud Run jobs and 1 Cloud Run service with 3 containers.
+# Application: 3 Cloud Run jobs (dbinit, migrate, ops-check) and 1 Cloud Run service with 3 containers.
 #
 #   https://<service>.run.app ──▶ frontend (nginx :8080, the only public port)
 #                                    └─ /api ─▶ backend (:8000, localhost) ─▶ litellm gateway (:4000, localhost)
@@ -120,6 +120,112 @@ module "job_migrate" {
   }
 
   depends_on = [module.secrets, module.sa_jobs]
+}
+
+# Daily operations check (read-only): python -m app.platform.ops check. The gateway readiness probe is skipped because
+# the gateway listens only on the service's localhost; every database signal still runs (queue, leases, scheduler
+# heartbeat, audit chain, external actions, master data). Exit 1 (warnings) or 2 (critical) fails the execution, which
+# is what the alert policy below watches. It runs as the service's identity: application secrets only, no admin ones.
+module "job_ops_check" {
+  source = "../../modules/cloud-run-job"
+  count  = local.deploy ? 1 : 0
+
+  project_id            = var.project_id
+  region                = var.region
+  name                  = "${var.name_prefix}-ops-check"
+  image                 = local.image.backend
+  command               = ["python", "-m", "app.platform.ops", "check", "--no-gateway"]
+  timeout               = "300s"
+  max_retries           = 0 # a failed check is a result, not a glitch to retry
+  memory                = "1Gi"
+  service_account_email = module.sa_run.email
+  cloudsql_connection   = module.database.connection_name
+  env                   = merge(local.backend_env, { DATA_DIR = "/tmp/data" })
+  secret_env = {
+    SECRET_KEY                  = local.sid["secret-key"]
+    DATABASE_URL                = local.sid["database-url"]
+    LITELLM_SALES_API_KEY       = local.sid["litellm-sales-key"]
+    LITELLM_PROCUREMENT_API_KEY = local.sid["litellm-procurement-key"]
+  }
+
+  depends_on = [module.secrets, module.sa_run]
+}
+
+resource "google_cloud_run_v2_job_iam_member" "ops_check_scheduler" {
+  count    = local.deploy ? 1 : 0
+  project  = var.project_id
+  location = var.region
+  name     = module.job_ops_check[0].name
+  role     = "roles/run.invoker" # run.jobs.run on this job only (no overrides)
+  member   = module.sa_scheduler.member
+}
+
+resource "google_cloud_scheduler_job" "ops_check" {
+  count            = local.deploy ? 1 : 0
+  project          = var.project_id
+  region           = var.region
+  name             = "${var.name_prefix}-ops-check"
+  description      = "Daily operations check (Cloud Run job ${var.name_prefix}-ops-check)"
+  schedule         = var.ops_check_schedule
+  time_zone        = "Asia/Kolkata"
+  attempt_deadline = "60s" # starting the job, not waiting for it
+
+  retry_config {
+    retry_count = 0
+  }
+
+  http_target {
+    http_method = "POST"
+    uri         = "https://run.googleapis.com/v2/projects/${var.project_id}/locations/${var.region}/jobs/${module.job_ops_check[0].name}:run"
+    oauth_token {
+      service_account_email = module.sa_scheduler.email
+      scope                 = "https://www.googleapis.com/auth/cloud-platform"
+    }
+  }
+
+  depends_on = [google_cloud_run_v2_job_iam_member.ops_check_scheduler]
+}
+
+# Optional e-mail when an ops-check execution fails (alerts found, or the check could not run)
+resource "google_monitoring_notification_channel" "ops" {
+  count        = var.alert_email != "" ? 1 : 0
+  project      = var.project_id
+  display_name = "${var.name_prefix} operations"
+  type         = "email"
+  labels       = { email_address = var.alert_email }
+
+  depends_on = [module.services]
+}
+
+resource "google_monitoring_alert_policy" "ops_check_failed" {
+  count                 = local.deploy && var.alert_email != "" ? 1 : 0
+  project               = var.project_id
+  display_name          = "${var.name_prefix}: daily ops check reported alerts"
+  combiner              = "OR"
+  notification_channels = [google_monitoring_notification_channel.ops[0].id]
+
+  conditions {
+    display_name = "ops-check execution failed"
+    condition_threshold {
+      filter          = "resource.type = \"cloud_run_job\" AND resource.labels.job_name = \"${module.job_ops_check[0].name}\" AND metric.type = \"run.googleapis.com/job/completed_execution_count\" AND metric.labels.result = \"failed\""
+      comparison      = "COMPARISON_GT"
+      threshold_value = 0
+      duration        = "0s"
+      aggregations {
+        alignment_period   = "300s"
+        per_series_aligner = "ALIGN_SUM"
+      }
+    }
+  }
+
+  alert_strategy {
+    auto_close = "86400s"
+  }
+
+  documentation {
+    mime_type = "text/markdown"
+    content   = "The daily `python -m app.platform.ops check --no-gateway` exited 1 (warnings) or 2 (critical), or could not run. The first lines of the execution log list each alert code and message. Runbook: agent-backend `docs/operations/monitoring-and-alerts.md`."
+  }
 }
 
 # ------------------------------------------------------------------ service

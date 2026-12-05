@@ -1,5 +1,6 @@
-# PRODUCTION values accepted 05-Dec-2026 (owner). No secrets here: they are generated into Secret Manager; the Foundry key
-# is entered with `make foundry-key` and never enters the Terraform state. Use a DEDICATED project for production.
+# PRODUCTION values for the 15-day run (owner decision 06-Dec-2026: 15 days of operation, no backups, minimum cost, then
+# full decommissioning; supersedes the 05-Dec values). No secrets here: they are generated into Secret Manager; the
+# Foundry key is entered with `make foundry-key` and never enters the Terraform state. Use a DEDICATED project.
 # Copy to terraform.tfvars in the production checkout; replace every OWNER-INPUT value.
 
 project_id = "OWNER-INPUT-production-project-id"
@@ -18,18 +19,33 @@ seed_demo_data = false
 # (ERP is not applicable). Set true only with the owner's written acceptance (part of the deployment approval).
 allow_simulated_integrations = false
 
-# Dedicated production database: 1 dedicated vCPU / 3.75 GB, PITR, deletion protection, daily backups kept 30 days.
-db_tier                = "db-custom-1-3840"
-db_pitr                = true
+# Lowest Cloud SQL tier (shared vCPU, 0.6 GB, 25 connections; no Cloud SQL SLA). NO backups and NO point-in-time
+# recovery (owner accepts the risk), no final backup at deletion. Deletion protection stays on while operating.
+db_tier                = "db-f1-micro"
+db_backups_enabled     = false
+db_pitr                = false
 db_deletion_protection = true
-db_backups_retained    = 30
+# Application files: no previous versions, no soft-delete copies (deleted means deleted, also at teardown).
+data_bucket_versions = false
 
-# One instance (min = max = 1), CPU always allocated: workers, scheduler and lease recovery never pause.
-cpu_always_on = true
+# One instance (min = max = 1), CPU always allocated (instance-based billing): workers, scheduler, lease recovery and
+# the gateway's spend-log writes never pause. nginx needs a quarter vCPU; backend and gateway keep a full one (the
+# gateway holds ~1.1 GiB at idle).
+cpu_always_on      = true
+frontend_resources = { cpu = "0.25", memory = "256Mi" }
+backend_resources  = { cpu = "1", memory = "1Gi" }
+gateway_resources  = { cpu = "1", memory = "1536Mi" }
 
-# Google Cloud budget alert: INR 25,000/month, alerts at 50 %, 80 %, 100 % (+ forecast). Alerts only, never a cap.
-budget_inr        = 25000
+# Google Cloud budget alert: INR 7,000 for the whole run (fixed period: deployment day to day 15 + 1 for the
+# teardown), alerts at 50 %, 80 %, 100 % of actual spend. Alerts only, never a cap.
+budget_inr        = 7000
 budget_thresholds = [0.5, 0.8, 1.0]
+budget_start_date = "OWNER-INPUT-YYYY-MM-DD" # deployment day
+budget_end_date   = "OWNER-INPUT-YYYY-MM-DD" # deployment day + 15
+
+# Daily operations check (Cloud Run job, 08:30 IST). Optional e-mail when it reports alerts; empty = job history only.
+ops_check_schedule = "30 8 * * *"
+alert_email        = ""
 
 # Model spend. Paid model calls stay DISABLED until separately authorised: the app's daily cap is 0, so every model call
 # is refused by the app before reaching the gateway. Activation (Azure budget INR 5,000/month): LLM_DAILY_BUDGET_INR =

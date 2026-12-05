@@ -37,8 +37,20 @@ variable "db_tier" {
   default     = "db-f1-micro"
 }
 
+variable "db_backups_enabled" {
+  description = "Automated daily Cloud SQL backups. false = no backups and no point-in-time recovery (owner-accepted for the 15-day run)"
+  type        = bool
+  default     = true
+}
+
+variable "data_bucket_versions" {
+  description = "Application files (/data bucket): keep previous versions 30 days and deleted objects 7 days. false = no copies kept (owner-accepted for the 15-day run)"
+  type        = bool
+  default     = true
+}
+
 variable "db_pitr" {
-  description = "Point-in-time recovery (keeps transaction logs). Off in sandbox: daily backups only."
+  description = "Point-in-time recovery (keeps transaction logs; needs db_backups_enabled). Off in sandbox: daily backups only."
   type        = bool
   default     = false
 }
@@ -124,7 +136,7 @@ variable "cpu_always_on" {
 }
 
 variable "budget_inr" {
-  description = "Monthly budget in INR (the billing account's currency). Alert e-mails at 50/90/100% and at a forecast of 100%. Alerts only: nothing is stopped."
+  description = "Budget in INR (the billing account's currency): per calendar month, or for the whole budget_start_date..budget_end_date period. Alert e-mails at the thresholds (+ a forecast of 100% for a monthly budget). Alerts only: nothing is stopped."
   type        = number
   default     = 5000
 }
@@ -143,4 +155,29 @@ variable "backend_resources" {
 variable "gateway_resources" {
   type    = object({ cpu = string, memory = string })
   default = { cpu = "1", memory = "1536Mi" }
+}
+
+# ------------------------------------------------------------------ time-boxed run and operations check
+variable "budget_start_date" {
+  description = "YYYY-MM-DD. With budget_end_date: one budget for that fixed period (a time-boxed deployment) instead of a monthly one"
+  type        = string
+  default     = ""
+}
+
+variable "budget_end_date" {
+  description = "YYYY-MM-DD, last day (inclusive) of the fixed budget period"
+  type        = string
+  default     = ""
+}
+
+variable "ops_check_schedule" {
+  description = "Cron (Asia/Kolkata) for the ops-check job: python -m app.platform.ops check --no-gateway"
+  type        = string
+  default     = "30 8 * * *"
+}
+
+variable "alert_email" {
+  description = "Optional: e-mail notified when an ops-check execution fails (warning or critical alerts, or the check could not run). Empty = no notification channel; read the job's execution history instead"
+  type        = string
+  default     = ""
 }
