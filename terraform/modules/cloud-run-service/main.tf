@@ -64,7 +64,8 @@ resource "google_cloud_run_v2_service" "this" {
             cpu    = c.value.cpu
             memory = c.value.memory
           }
-          cpu_idle = !var.cpu_always_on
+          cpu_idle          = !var.cpu_always_on
+          startup_cpu_boost = var.startup_cpu_boost
         }
 
         dynamic "env" {

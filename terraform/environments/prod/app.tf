@@ -28,6 +28,11 @@ locals {
 
   sid = module.secrets.secret_ids # secret name => secret id
 
+  # Outlook (MAIL_MODE=outlook): the client secret is passed only when backend_env enables Outlook, so a deployment
+  # without a mailbox never needs a version of that secret. Backend, migrate and ops-check load the same profile.
+  outlook_enabled    = lower(lookup(var.backend_env, "OUTLOOK_ENABLED", "false")) == "true"
+  outlook_secret_env = local.outlook_enabled ? { OUTLOOK_CLIENT_SECRET = local.sid["outlook-client-secret"] } : {}
+
   backend_env = merge({
     APP_ENV             = var.app_env
     SEED_DEMO_DATA      = tostring(var.seed_demo_data)
@@ -111,13 +116,13 @@ module "job_migrate" {
   # settings), so the job gets the backend's non-secret profile and the secrets that profile requires. It uses only
   # MIGRATION_DATABASE_URL; the agent keys are present for the configuration check alone.
   env = merge(local.backend_env, { DATA_DIR = "/tmp/data" })
-  secret_env = {
+  secret_env = merge({
     SECRET_KEY                  = local.sid["secret-key"]
     DATABASE_URL                = local.sid["database-url"]
     MIGRATION_DATABASE_URL      = local.sid["migration-database-url"]
     LITELLM_SALES_API_KEY       = local.sid["litellm-sales-key"]
     LITELLM_PROCUREMENT_API_KEY = local.sid["litellm-procurement-key"]
-  }
+  }, local.outlook_secret_env)
 
   depends_on = [module.secrets, module.sa_jobs]
 }
@@ -141,12 +146,12 @@ module "job_ops_check" {
   service_account_email = module.sa_run.email
   cloudsql_connection   = module.database.connection_name
   env                   = merge(local.backend_env, { DATA_DIR = "/tmp/data" })
-  secret_env = {
+  secret_env = merge({
     SECRET_KEY                  = local.sid["secret-key"]
     DATABASE_URL                = local.sid["database-url"]
     LITELLM_SALES_API_KEY       = local.sid["litellm-sales-key"]
     LITELLM_PROCUREMENT_API_KEY = local.sid["litellm-procurement-key"]
-  }
+  }, local.outlook_secret_env)
 
   depends_on = [module.secrets, module.sa_run]
 }
@@ -242,6 +247,7 @@ module "app" {
   max_instances         = 1
   request_timeout       = "3600s" # the notifications stream (SSE) stays open up to 1 h
   cpu_always_on         = var.cpu_always_on
+  startup_cpu_boost     = var.startup_cpu_boost
   cloudsql_connection   = module.database.connection_name
   gcs_volumes = {
     data = {
@@ -278,7 +284,7 @@ module "app" {
         METRICS_TOKEN               = local.sid["metrics-token"]
         LITELLM_SALES_API_KEY       = local.sid["litellm-sales-key"]
         LITELLM_PROCUREMENT_API_KEY = local.sid["litellm-procurement-key"]
-      }, local.live_profile ? {} : { DEMO_PASSWORD = local.sid["demo-password"] })
+      }, local.live_profile ? {} : { DEMO_PASSWORD = local.sid["demo-password"] }, local.outlook_secret_env)
       startup_probe = {
         port              = 8000
         http_path         = "/readyz"

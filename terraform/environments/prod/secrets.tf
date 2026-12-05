@@ -1,5 +1,6 @@
 # All secrets live in Secret Manager. Generated values are also in the Terraform state (private, versioned bucket).
-# The Foundry key is created empty and filled by `make foundry-key`, so it never enters the state.
+# The Foundry key and the Outlook client secret are created empty and filled by `make foundry-key` / `make outlook-secret`,
+# so they never enter the state.
 
 locals {
   generated_passwords = toset([
@@ -51,7 +52,7 @@ module "secrets" {
   location     = var.region
   value_names  = setunion(local.generated_passwords, local.gateway_keys, local.derived)
   values       = local.secret_values
-  manual_names = ["foundry-api-key"]
+  manual_names = ["foundry-api-key", "outlook-client-secret"] # filled by `make foundry-key` / `make outlook-secret`
 
   identities = {
     run  = module.sa_run.member
@@ -70,6 +71,7 @@ module "secrets" {
     "litellm-db-password"     = ["run", "jobs"]
     "litellm-database-url"    = ["run"]
     "foundry-api-key"         = ["run"]
+    "outlook-client-secret"   = ["run", "jobs"] # backend and ops-check (run), migrate (jobs): all load the same profile
     "db-admin-password"       = ["jobs"]
     "db-migrator-password"    = ["jobs"]
     "db-app-password"         = ["jobs"]

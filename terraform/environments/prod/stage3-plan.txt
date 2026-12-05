@@ -1,0 +1,148 @@
+random_password.gw_key["litellm-master-key"]: Refreshing state... [id=none]
+random_password.pw["secret-key"]: Refreshing state... [id=none]
+random_password.pw["db-readonly-password"]: Refreshing state... [id=none]
+random_password.pw["demo-password"]: Refreshing state... [id=none]
+random_password.pw["metrics-token"]: Refreshing state... [id=none]
+random_password.gw_key["litellm-procurement-key"]: Refreshing state... [id=none]
+random_password.gw_key["litellm-sales-key"]: Refreshing state... [id=none]
+random_password.pw["db-app-password"]: Refreshing state... [id=none]
+random_password.pw["db-admin-password"]: Refreshing state... [id=none]
+random_password.pw["litellm-db-password"]: Refreshing state... [id=none]
+random_password.pw["db-migrator-password"]: Refreshing state... [id=none]
+module.services.google_project_service.this["secretmanager.googleapis.com"]: Refreshing state... [id=project-13dd82f3-3571-4351-957/secretmanager.googleapis.com]
+module.services.google_project_service.this["cloudscheduler.googleapis.com"]: Refreshing state... [id=project-13dd82f3-3571-4351-957/cloudscheduler.googleapis.com]
+module.services.google_project_service.this["monitoring.googleapis.com"]: Refreshing state... [id=project-13dd82f3-3571-4351-957/monitoring.googleapis.com]
+module.services.google_project_service.this["run.googleapis.com"]: Refreshing state... [id=project-13dd82f3-3571-4351-957/run.googleapis.com]
+module.services.google_project_service.this["logging.googleapis.com"]: Refreshing state... [id=project-13dd82f3-3571-4351-957/logging.googleapis.com]
+module.services.google_project_service.this["artifactregistry.googleapis.com"]: Refreshing state... [id=project-13dd82f3-3571-4351-957/artifactregistry.googleapis.com]
+module.services.google_project_service.this["cloudbilling.googleapis.com"]: Refreshing state... [id=project-13dd82f3-3571-4351-957/cloudbilling.googleapis.com]
+module.services.google_project_service.this["sqladmin.googleapis.com"]: Refreshing state... [id=project-13dd82f3-3571-4351-957/sqladmin.googleapis.com]
+module.services.google_project_service.this["storage.googleapis.com"]: Refreshing state... [id=project-13dd82f3-3571-4351-957/storage.googleapis.com]
+module.services.google_project_service.this["iam.googleapis.com"]: Refreshing state... [id=project-13dd82f3-3571-4351-957/iam.googleapis.com]
+module.services.google_project_service.this["billingbudgets.googleapis.com"]: Refreshing state... [id=project-13dd82f3-3571-4351-957/billingbudgets.googleapis.com]
+module.sa_run.google_service_account.this: Refreshing state... [id=projects/project-13dd82f3-3571-4351-957/serviceAccounts/agents-run@project-13dd82f3-3571-4351-957.iam.gserviceaccount.com]
+module.registry.google_artifact_registry_repository.this: Refreshing state... [id=projects/project-13dd82f3-3571-4351-957/locations/asia-south1/repositories/agents]
+module.sa_jobs.google_service_account.this: Refreshing state... [id=projects/project-13dd82f3-3571-4351-957/serviceAccounts/agents-jobs@project-13dd82f3-3571-4351-957.iam.gserviceaccount.com]
+module.secrets.google_secret_manager_secret.this["metrics-token"]: Refreshing state... [id=projects/project-13dd82f3-3571-4351-957/secrets/agents-metrics-token]
+module.secrets.google_secret_manager_secret.this["litellm-database-url"]: Refreshing state... [id=projects/project-13dd82f3-3571-4351-957/secrets/agents-litellm-database-url]
+module.secrets.google_secret_manager_secret.this["litellm-master-key"]: Refreshing state... [id=projects/project-13dd82f3-3571-4351-957/secrets/agents-litellm-master-key]
+module.secrets.google_secret_manager_secret.this["db-admin-password"]: Refreshing state... [id=projects/project-13dd82f3-3571-4351-957/secrets/agents-db-admin-password]
+module.secrets.google_secret_manager_secret.this["litellm-procurement-key"]: Refreshing state... [id=projects/project-13dd82f3-3571-4351-957/secrets/agents-litellm-procurement-key]
+module.secrets.google_secret_manager_secret.this["demo-password"]: Refreshing state... [id=projects/project-13dd82f3-3571-4351-957/secrets/agents-demo-password]
+module.secrets.google_secret_manager_secret.this["litellm-db-password"]: Refreshing state... [id=projects/project-13dd82f3-3571-4351-957/secrets/agents-litellm-db-password]
+module.secrets.google_secret_manager_secret.this["litellm-sales-key"]: Refreshing state... [id=projects/project-13dd82f3-3571-4351-957/secrets/agents-litellm-sales-key]
+module.secrets.google_secret_manager_secret.this["secret-key"]: Refreshing state... [id=projects/project-13dd82f3-3571-4351-957/secrets/agents-secret-key]
+module.secrets.google_secret_manager_secret.this["db-app-password"]: Refreshing state... [id=projects/project-13dd82f3-3571-4351-957/secrets/agents-db-app-password]
+module.secrets.google_secret_manager_secret.this["database-url"]: Refreshing state... [id=projects/project-13dd82f3-3571-4351-957/secrets/agents-database-url]
+module.database.google_sql_database_instance.this: Refreshing state... [id=agents-pg]
+module.secrets.google_secret_manager_secret.this["migration-database-url"]: Refreshing state... [id=projects/project-13dd82f3-3571-4351-957/secrets/agents-migration-database-url]
+module.secrets.google_secret_manager_secret.this["db-readonly-password"]: Refreshing state... [id=projects/project-13dd82f3-3571-4351-957/secrets/agents-db-readonly-password]
+module.secrets.google_secret_manager_secret.this["db-migrator-password"]: Refreshing state... [id=projects/project-13dd82f3-3571-4351-957/secrets/agents-db-migrator-password]
+module.secrets.google_secret_manager_secret.this["foundry-api-key"]: Refreshing state... [id=projects/project-13dd82f3-3571-4351-957/secrets/agents-foundry-api-key]
+module.database.google_sql_user.admin: Refreshing state... [id=agents_admin//agents-pg]
+module.secrets.google_secret_manager_secret_version.this["db-readonly-password"]: Refreshing state... [id=projects/572200274723/secrets/agents-db-readonly-password/versions/1]
+module.secrets.google_secret_manager_secret_version.this["migration-database-url"]: Refreshing state... [id=projects/572200274723/secrets/agents-migration-database-url/versions/1]
+module.secrets.google_secret_manager_secret_version.this["litellm-master-key"]: Refreshing state... [id=projects/572200274723/secrets/agents-litellm-master-key/versions/1]
+module.secrets.google_secret_manager_secret_version.this["secret-key"]: Refreshing state... [id=projects/572200274723/secrets/agents-secret-key/versions/1]
+module.secrets.google_secret_manager_secret_version.this["db-admin-password"]: Refreshing state... [id=projects/572200274723/secrets/agents-db-admin-password/versions/1]
+module.secrets.google_secret_manager_secret_version.this["db-app-password"]: Refreshing state... [id=projects/572200274723/secrets/agents-db-app-password/versions/1]
+module.secrets.google_secret_manager_secret_version.this["metrics-token"]: Refreshing state... [id=projects/572200274723/secrets/agents-metrics-token/versions/1]
+module.secrets.google_secret_manager_secret_version.this["litellm-sales-key"]: Refreshing state... [id=projects/572200274723/secrets/agents-litellm-sales-key/versions/1]
+module.secrets.google_secret_manager_secret_version.this["litellm-db-password"]: Refreshing state... [id=projects/572200274723/secrets/agents-litellm-db-password/versions/1]
+module.secrets.google_secret_manager_secret_version.this["litellm-procurement-key"]: Refreshing state... [id=projects/572200274723/secrets/agents-litellm-procurement-key/versions/1]
+module.secrets.google_secret_manager_secret_version.this["demo-password"]: Refreshing state... [id=projects/572200274723/secrets/agents-demo-password/versions/1]
+module.secrets.google_secret_manager_secret_version.this["litellm-database-url"]: Refreshing state... [id=projects/572200274723/secrets/agents-litellm-database-url/versions/1]
+module.secrets.google_secret_manager_secret_version.this["database-url"]: Refreshing state... [id=projects/572200274723/secrets/agents-database-url/versions/1]
+module.secrets.google_secret_manager_secret_version.this["db-migrator-password"]: Refreshing state... [id=projects/572200274723/secrets/agents-db-migrator-password/versions/1]
+module.sa_jobs.google_project_iam_member.roles["roles/cloudsql.client"]: Refreshing state... [id=project-13dd82f3-3571-4351-957/roles/cloudsql.client/serviceAccount:agents-jobs@project-13dd82f3-3571-4351-957.iam.gserviceaccount.com]
+module.secrets.google_secret_manager_secret_iam_member.access["demo-password|run"]: Refreshing state... [id=projects/project-13dd82f3-3571-4351-957/secrets/agents-demo-password/roles/secretmanager.secretAccessor/serviceAccount:agents-run@project-13dd82f3-3571-4351-957.iam.gserviceaccount.com]
+module.secrets.google_secret_manager_secret_iam_member.access["litellm-database-url|run"]: Refreshing state... [id=projects/project-13dd82f3-3571-4351-957/secrets/agents-litellm-database-url/roles/secretmanager.secretAccessor/serviceAccount:agents-run@project-13dd82f3-3571-4351-957.iam.gserviceaccount.com]
+module.secrets.google_secret_manager_secret_iam_member.access["db-migrator-password|jobs"]: Refreshing state... [id=projects/project-13dd82f3-3571-4351-957/secrets/agents-db-migrator-password/roles/secretmanager.secretAccessor/serviceAccount:agents-jobs@project-13dd82f3-3571-4351-957.iam.gserviceaccount.com]
+module.secrets.google_secret_manager_secret_iam_member.access["litellm-sales-key|jobs"]: Refreshing state... [id=projects/project-13dd82f3-3571-4351-957/secrets/agents-litellm-sales-key/roles/secretmanager.secretAccessor/serviceAccount:agents-jobs@project-13dd82f3-3571-4351-957.iam.gserviceaccount.com]
+module.secrets.google_secret_manager_secret_iam_member.access["litellm-master-key|run"]: Refreshing state... [id=projects/project-13dd82f3-3571-4351-957/secrets/agents-litellm-master-key/roles/secretmanager.secretAccessor/serviceAccount:agents-run@project-13dd82f3-3571-4351-957.iam.gserviceaccount.com]
+module.secrets.google_secret_manager_secret_iam_member.access["db-readonly-password|jobs"]: Refreshing state... [id=projects/project-13dd82f3-3571-4351-957/secrets/agents-db-readonly-password/roles/secretmanager.secretAccessor/serviceAccount:agents-jobs@project-13dd82f3-3571-4351-957.iam.gserviceaccount.com]
+module.secrets.google_secret_manager_secret_iam_member.access["metrics-token|run"]: Refreshing state... [id=projects/project-13dd82f3-3571-4351-957/secrets/agents-metrics-token/roles/secretmanager.secretAccessor/serviceAccount:agents-run@project-13dd82f3-3571-4351-957.iam.gserviceaccount.com]
+module.secrets.google_secret_manager_secret_iam_member.access["litellm-db-password|run"]: Refreshing state... [id=projects/project-13dd82f3-3571-4351-957/secrets/agents-litellm-db-password/roles/secretmanager.secretAccessor/serviceAccount:agents-run@project-13dd82f3-3571-4351-957.iam.gserviceaccount.com]
+module.secrets.google_secret_manager_secret_iam_member.access["litellm-db-password|jobs"]: Refreshing state... [id=projects/project-13dd82f3-3571-4351-957/secrets/agents-litellm-db-password/roles/secretmanager.secretAccessor/serviceAccount:agents-jobs@project-13dd82f3-3571-4351-957.iam.gserviceaccount.com]
+module.secrets.google_secret_manager_secret_iam_member.access["litellm-procurement-key|run"]: Refreshing state... [id=projects/project-13dd82f3-3571-4351-957/secrets/agents-litellm-procurement-key/roles/secretmanager.secretAccessor/serviceAccount:agents-run@project-13dd82f3-3571-4351-957.iam.gserviceaccount.com]
+module.secrets.google_secret_manager_secret_iam_member.access["migration-database-url|jobs"]: Refreshing state... [id=projects/project-13dd82f3-3571-4351-957/secrets/agents-migration-database-url/roles/secretmanager.secretAccessor/serviceAccount:agents-jobs@project-13dd82f3-3571-4351-957.iam.gserviceaccount.com]
+module.secrets.google_secret_manager_secret_iam_member.access["litellm-procurement-key|jobs"]: Refreshing state... [id=projects/project-13dd82f3-3571-4351-957/secrets/agents-litellm-procurement-key/roles/secretmanager.secretAccessor/serviceAccount:agents-jobs@project-13dd82f3-3571-4351-957.iam.gserviceaccount.com]
+module.secrets.google_secret_manager_secret_iam_member.access["secret-key|jobs"]: Refreshing state... [id=projects/project-13dd82f3-3571-4351-957/secrets/agents-secret-key/roles/secretmanager.secretAccessor/serviceAccount:agents-jobs@project-13dd82f3-3571-4351-957.iam.gserviceaccount.com]
+module.secrets.google_secret_manager_secret_iam_member.access["litellm-sales-key|run"]: Refreshing state... [id=projects/project-13dd82f3-3571-4351-957/secrets/agents-litellm-sales-key/roles/secretmanager.secretAccessor/serviceAccount:agents-run@project-13dd82f3-3571-4351-957.iam.gserviceaccount.com]
+module.secrets.google_secret_manager_secret_iam_member.access["db-app-password|jobs"]: Refreshing state... [id=projects/project-13dd82f3-3571-4351-957/secrets/agents-db-app-password/roles/secretmanager.secretAccessor/serviceAccount:agents-jobs@project-13dd82f3-3571-4351-957.iam.gserviceaccount.com]
+module.secrets.google_secret_manager_secret_iam_member.access["secret-key|run"]: Refreshing state... [id=projects/project-13dd82f3-3571-4351-957/secrets/agents-secret-key/roles/secretmanager.secretAccessor/serviceAccount:agents-run@project-13dd82f3-3571-4351-957.iam.gserviceaccount.com]
+module.secrets.google_secret_manager_secret_iam_member.access["database-url|jobs"]: Refreshing state... [id=projects/project-13dd82f3-3571-4351-957/secrets/agents-database-url/roles/secretmanager.secretAccessor/serviceAccount:agents-jobs@project-13dd82f3-3571-4351-957.iam.gserviceaccount.com]
+module.secrets.google_secret_manager_secret_iam_member.access["database-url|run"]: Refreshing state... [id=projects/project-13dd82f3-3571-4351-957/secrets/agents-database-url/roles/secretmanager.secretAccessor/serviceAccount:agents-run@project-13dd82f3-3571-4351-957.iam.gserviceaccount.com]
+module.secrets.google_secret_manager_secret_iam_member.access["foundry-api-key|run"]: Refreshing state... [id=projects/project-13dd82f3-3571-4351-957/secrets/agents-foundry-api-key/roles/secretmanager.secretAccessor/serviceAccount:agents-run@project-13dd82f3-3571-4351-957.iam.gserviceaccount.com]
+module.secrets.google_secret_manager_secret_iam_member.access["db-admin-password|jobs"]: Refreshing state... [id=projects/project-13dd82f3-3571-4351-957/secrets/agents-db-admin-password/roles/secretmanager.secretAccessor/serviceAccount:agents-jobs@project-13dd82f3-3571-4351-957.iam.gserviceaccount.com]
+module.job_migrate[0].google_cloud_run_v2_job.this: Refreshing state... [id=projects/project-13dd82f3-3571-4351-957/locations/asia-south1/jobs/agents-migrate]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  ~ update in-place
+
+Terraform will perform the following actions:
+
+  # module.database.google_sql_database_instance.this will be updated in-place
+  ~ resource "google_sql_database_instance" "this" {
+        id                                   = "agents-pg"
+        name                                 = "agents-pg"
+        # (24 unchanged attributes hidden)
+
+      ~ settings {
+          ~ tier                             = "db-f1-micro" -> "db-g1-small"
+            # (23 unchanged attributes hidden)
+
+            # (8 unchanged blocks hidden)
+        }
+
+        # (1 unchanged block hidden)
+    }
+
+  # module.job_migrate[0].google_cloud_run_v2_job.this will be updated in-place
+  ~ resource "google_cloud_run_v2_job" "this" {
+        id                       = "projects/project-13dd82f3-3571-4351-957/locations/asia-south1/jobs/agents-migrate"
+        name                     = "agents-migrate"
+        # (29 unchanged attributes hidden)
+
+      ~ template {
+            # (4 unchanged attributes hidden)
+
+          ~ template {
+                # (6 unchanged attributes hidden)
+
+              ~ containers {
+                    name        = null
+                    # (5 unchanged attributes hidden)
+
+                  + env {
+                      + name  = "OUTLOOK_POLL_SECONDS"
+                      + value = "120"
+                    }
+
+                    # (25 unchanged blocks hidden)
+                }
+
+                # (1 unchanged block hidden)
+            }
+        }
+    }
+
+Plan: 0 to add, 2 to change, 0 to destroy.
+
+Warning: Resource targeting is in effect
+
+You are creating a plan with the -target option, which means that the result
+of this plan may not represent all of the changes requested by the current
+configuration.
+
+The -target option is not for routine use, and is provided only for
+exceptional situations such as recovering from errors or mistakes, or when
+Terraform specifically suggests to use it as part of an error message.
+
+─────────────────────────────────────────────────────────────────────────────
+
+Saved the plan to: stage3.tfplan
+
+To perform exactly these actions, run the following command to apply:
+    terraform apply "stage3.tfplan"

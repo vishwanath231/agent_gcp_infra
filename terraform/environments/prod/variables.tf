@@ -129,6 +129,12 @@ variable "gateway_env" {
 }
 
 # ------------------------------------------------------------------ cost
+variable "startup_cpu_boost" {
+  description = "Startup CPU boost for the service's containers (shorter cold starts; billed only during start-up)"
+  type        = bool
+  default     = false
+}
+
 variable "cpu_always_on" {
   description = "false = request-based billing (cheapest; background work pauses while nobody is connected). true = CPU always on."
   type        = bool

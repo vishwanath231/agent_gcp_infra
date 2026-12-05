@@ -27,7 +27,7 @@ TF_ARGS  := -var image_tag=$(TAG) $(APPROVE)
 APP_REPOS := ..
 PLATFORM  := --platform linux/amd64
 
-.PHONY: help login bootstrap init plan infra foundry-key check-foundry-key build push jobs dbinit migrate deploy \
+.PHONY: help login bootstrap init plan infra foundry-key check-foundry-key outlook-secret build push jobs dbinit migrate deploy \
         release first-release url logs demo-password ops-check check-tag destroy destroy-state leftovers fmt validate
 
 help:
@@ -81,6 +81,17 @@ foundry-key:
 	echo
 	test -n "$$key" || { echo "empty key, nothing stored"; exit 1; }
 	printf '%s' "$$key" | gcloud secrets versions add $(PREFIX)-foundry-api-key --data-file=- --project $(PROJECT)
+
+# Adds the Outlook (Entra app) client secret to Secret Manager (never in Terraform state or terraform.tfvars).
+# Needed before a deploy with OUTLOOK_ENABLED="true" in backend_env. Re-run to rotate it.
+outlook-secret:
+	printf 'Paste the Outlook client secret and press Enter: '
+	stty -echo 2>/dev/null || true
+	read -r key
+	stty echo 2>/dev/null || true
+	echo
+	test -n "$$key" || { echo "empty secret, nothing stored"; exit 1; }
+	printf '%s' "$$key" | gcloud secrets versions add $(PREFIX)-outlook-client-secret --data-file=- --project $(PROJECT)
 
 check-foundry-key:
 	if grep -q 'CHANGE-ME' $(TFVARS_FILE); then echo "set foundry_resource in $(TFVARS_FILE)"; exit 1; fi

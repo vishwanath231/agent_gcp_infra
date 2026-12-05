@@ -21,6 +21,7 @@ module "services" {
     "logging.googleapis.com",
     "monitoring.googleapis.com",
     "billingbudgets.googleapis.com",
+    "cloudbilling.googleapis.com",   # lets the budget module read the project's billing account (empty without it)
     "cloudscheduler.googleapis.com", # the daily ops-check trigger only
   ]
 }

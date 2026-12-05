@@ -30,6 +30,12 @@ variable "max_instances" {
   default = 1
 }
 
+variable "startup_cpu_boost" {
+  description = "Extra CPU while containers start (every container gets it, in proportion to its CPU limit)"
+  type        = bool
+  default     = false
+}
+
 variable "concurrency" {
   type    = number
   default = 80
