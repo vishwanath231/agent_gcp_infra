@@ -62,6 +62,18 @@ variable "seed_demo_data" {
   default     = true
 }
 
+variable "db_backups_retained" {
+  description = "Daily Cloud SQL backups kept (one per day: 30 = 30-day retention)"
+  type        = number
+  default     = 7
+}
+
+variable "budget_thresholds" {
+  description = "Budget alert thresholds as fractions of budget_inr (alerts only, never a spending cap)"
+  type        = list(number)
+  default     = [0.5, 0.9, 1.0]
+}
+
 variable "allow_simulated_integrations" {
   description = "pilot/production only start when true: AG-03/05/08 are simulated agents and the PO ERP reference is a placeholder (ERP is not applicable). Owner acceptance required"
   type        = bool

@@ -107,14 +107,16 @@ module "job_migrate" {
   memory                = "1Gi"
   service_account_email = module.sa_jobs.email
   cloudsql_connection   = module.database.connection_name
-  env = {
-    APP_ENV  = var.app_env
-    DATA_DIR = "/tmp/data"
-  }
+  # The migrate command loads the same validated profile as the API (a live profile refuses to run on incomplete
+  # settings), so the job gets the backend's non-secret profile and the secrets that profile requires. It uses only
+  # MIGRATION_DATABASE_URL; the agent keys are present for the configuration check alone.
+  env = merge(local.backend_env, { DATA_DIR = "/tmp/data" })
   secret_env = {
-    SECRET_KEY             = local.sid["secret-key"]
-    DATABASE_URL           = local.sid["database-url"]
-    MIGRATION_DATABASE_URL = local.sid["migration-database-url"]
+    SECRET_KEY                  = local.sid["secret-key"]
+    DATABASE_URL                = local.sid["database-url"]
+    MIGRATION_DATABASE_URL      = local.sid["migration-database-url"]
+    LITELLM_SALES_API_KEY       = local.sid["litellm-sales-key"]
+    LITELLM_PROCUREMENT_API_KEY = local.sid["litellm-procurement-key"]
   }
 
   depends_on = [module.secrets, module.sa_jobs]

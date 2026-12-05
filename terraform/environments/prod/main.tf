@@ -65,6 +65,7 @@ module "database" {
   database_version    = var.db_version
   tier                = var.db_tier
   pitr_enabled        = var.db_pitr
+  backups_retained    = var.db_backups_retained
   deletion_protection = var.db_deletion_protection
   admin_user          = local.db_admin
   admin_password      = random_password.pw["db-admin-password"].result
@@ -91,6 +92,7 @@ module "budget" {
   display_name  = "${var.name_prefix} (${var.project_id})"
   amount        = var.budget_inr
   currency_code = "INR"
+  thresholds    = var.budget_thresholds
 
   depends_on = [module.services]
 }
