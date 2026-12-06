@@ -77,7 +77,7 @@ backend_env = {
   # --- External sending (owner authorisation 06-Dec-2026). Sends only approved messages, only to the allowlist below.
   ALLOW_EXTERNAL_SEND         = "true"
   EXTERNAL_SEND_AUTHORIZATION = "Owner written authorisation 06-Dec-2026 (activation chat): external sending via Outlook, allowlisted recipients only"
-  MAIL_ALLOWED_RECIPIENTS     = "vishwanatharuchunan@outlook.com,vishwanathvishwabai@gmail.com" # outlook from the local .env; gmail added 06-Dec-2026 by owner authorisation (E2E business test: Gmail plays the customer). Widen to real customer/supplier domains only when authorised
+  MAIL_ALLOWED_RECIPIENTS     = "vishwanatharuchunan@outlook.com,vishwanathvishwabai@gmail.com,vishwanathvishwabai+su2009@gmail.com,vishwanathvishwabai+su2010@gmail.com,vishwanathvishwabai+su2011@gmail.com" # outlook from the local .env; gmail added 06-Dec-2026 by owner authorisation (E2E business test: Gmail plays the customer); +su2009/+su2010/+su2011 plus addresses added 06-Dec-2026 by owner authorisation (Gmail plays suppliers SU-2009/2010/2011). Widen to real customer/supplier domains only when authorised
 }
 
 # Public demo (owner decision 06-Dec-2026, demo.tf): a separate service with its own database, bucket, identities and
