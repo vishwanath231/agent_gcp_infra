@@ -83,5 +83,5 @@ backend_env = {
 # Public demo (owner decision 06-Dec-2026, demo.tf): a separate service with its own database, bucket, identities and
 # secrets; APP_ENV=demo, every visitor signed in as demo_login_email without a password, fixture data, mock model,
 # mail simulator. Production above stays password-only. First start: make demo-up.
-demo_enabled     = true
+demo_enabled     = false # removed 06-Dec-2026 (owner): production only
 demo_login_email = "admin@company.example"
