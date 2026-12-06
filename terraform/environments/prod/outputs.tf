@@ -19,3 +19,8 @@ output "foundry_secret" {
   description = "Secret that needs the Foundry API key (make foundry-key)"
   value       = module.secrets.secret_ids["foundry-api-key"]
 }
+
+output "demo_url" {
+  description = "Public URL of the demo (passwordless demo sign-in; fixture data only)"
+  value       = var.demo_enabled && local.deploy ? module.demo_app[0].uri : "(demo off: demo_enabled = false)"
+}

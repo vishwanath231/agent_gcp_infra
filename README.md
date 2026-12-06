@@ -45,6 +45,7 @@ gcp-infra/
             ├── main.tf           #   foundation: APIs, registry, identities, database, bucket, budget
             ├── secrets.tf        #   generated passwords/keys, connection URLs, who may read what
             ├── app.tf            #   jobs, ops-check schedule and alert, the 3-container service
+            ├── demo.tf           #   optional isolated public demo (demo_enabled)
             ├── variables.tf · outputs.tf · versions.tf
             └── terraform.tfvars  #   this environment's values (no secrets)
 ```
@@ -66,6 +67,7 @@ gcloud, Terraform ≥ 1.9, Docker Desktop (running), GNU Make, and Git for Windo
 | Console URL | `make url` |
 | Seeded users' password (`app_env = "demo"`) | `make demo-password` |
 | Recent logs | `make logs` |
+| Public demo, first start (`demo_enabled = true`) | `make demo-up` (~15 min: its own Cloud SQL instance); then `make demo-url`, `make demo-logs`. `make release` keeps it on the new images |
 | Operations check now | `make ops-check` (also runs daily from Cloud Scheduler). Exit 1 = WARNING, 2 = CRITICAL; Cloud Run shows both as a failed execution |
 | Latest check's result | `make ops-check-result` (scheduled or manual run; starts nothing) |
 | Check Terraform | `make validate` (`make fmt` to fix formatting) |
@@ -88,6 +90,25 @@ The Terraform environment is production. The backend's own mode (`app_env` in `t
 That mode seeds the login users and the fixture ERP data. With `production`, the backend refuses to seed users and
 offers no other way to create the first login, so nobody could sign in. Switch to `app_env = "production"` and
 `seed_demo_data = false` once the backend has a user-creation path.
+
+## Public demo (`demo.tf`, owner decision 06-Dec-2026)
+
+Production stays password-only: the backend refuses `DEMO_LOGIN_EMAIL` in pilot/production. For showing the application,
+`demo_enabled = true` adds a second service, `<name_prefix>-demo`, with its own public URL. Every visitor is signed in
+without a password as `demo_login_email` (default `admin@company.example`, a seeded demo user).
+
+It is built to hold nothing of value and to reach nothing outside itself:
+
+- **Own Cloud SQL instance** (`demo_db_tier`, default `db-f1-micro`; no backups, no deletion protection). The application's
+  role names (`agents_app`, ...) are fixed in its migrations, and PostgreSQL roles belong to the whole instance. A demo
+  database on the production instance would share the production roles, and its `dbinit` would reset their passwords.
+- **Own bucket, service accounts and secrets** (`<name_prefix>-demo-*`): the demo cannot read any production secret.
+- **`APP_ENV=demo`:** seeded demo users and Chapter 13 fixture data, `LLM_MODE=mock` (no gateway container, no model
+  spend), mail simulator only (Outlook and external sending off).
+- **Cost:** request-based CPU, at most one instance, `demo_min_instances` (default 0: scales to zero when idle; the first
+  visit afterwards waits for start-up, up to about a minute). The Cloud SQL instance is the steady cost.
+
+It runs the same images as production. `make destroy` removes it with everything else.
 
 ## Cost (trial settings)
 

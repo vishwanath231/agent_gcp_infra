@@ -187,3 +187,28 @@ variable "alert_email" {
   type        = string
   default     = ""
 }
+
+# ------------------------------------------------------------------ public demo (demo.tf)
+variable "demo_enabled" {
+  description = "Run the isolated public demo (service <name_prefix>-demo, own Cloud SQL instance, bucket, identities and secrets; APP_ENV=demo, passwordless demo sign-in, mock model, mail simulator)"
+  type        = bool
+  default     = false
+}
+
+variable "demo_login_email" {
+  description = "Seeded account the demo signs every visitor in to without a password (DEMO_LOGIN_EMAIL). It must exist in the demo database (SEED_DEMO_DATA seeds it)"
+  type        = string
+  default     = "admin@company.example"
+}
+
+variable "demo_db_tier" {
+  description = "Cloud SQL tier of the demo instance (fixture data only; db-f1-micro allows 25 connections)"
+  type        = string
+  default     = "db-f1-micro"
+}
+
+variable "demo_min_instances" {
+  description = "0 = the demo scales to zero when idle (cheapest; the first visit afterwards waits for start-up); 1 = always warm"
+  type        = number
+  default     = 0
+}

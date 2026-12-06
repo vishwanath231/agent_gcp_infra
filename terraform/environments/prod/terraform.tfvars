@@ -79,3 +79,9 @@ backend_env = {
   EXTERNAL_SEND_AUTHORIZATION = "Owner written authorisation 06-Dec-2026 (activation chat): external sending via Outlook, allowlisted recipients only"
   MAIL_ALLOWED_RECIPIENTS     = "vishwanatharuchunan@outlook.com" # from the local .env; widen to real customer/supplier domains when authorised
 }
+
+# Public demo (owner decision 06-Dec-2026, demo.tf): a separate service with its own database, bucket, identities and
+# secrets; APP_ENV=demo, every visitor signed in as demo_login_email without a password, fixture data, mock model,
+# mail simulator. Production above stays password-only. First start: make demo-up.
+demo_enabled     = true
+demo_login_email = "admin@company.example"
