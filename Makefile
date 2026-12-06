@@ -28,12 +28,12 @@ APP_REPOS := ..
 PLATFORM  := --platform linux/amd64
 
 .PHONY: help login bootstrap init plan infra foundry-key check-foundry-key outlook-secret build push jobs dbinit migrate deploy \
-        release first-release url logs demo-password ops-check check-tag destroy destroy-state leftovers fmt validate
+        release first-release url logs demo-password ops-check ops-check-result check-tag destroy destroy-state leftovers fmt validate
 
 help:
 	@echo "First time:   make login bootstrap init infra foundry-key first-release"
 	@echo "Every update: make release            (build, push, migrate, deploy)"
-	@echo "Other:        make plan | url | logs | ops-check | demo-password | migrate | fmt | validate"
+	@echo "Other:        make plan | url | logs | ops-check | ops-check-result | demo-password | migrate | fmt | validate"
 	@echo "End of run:   make destroy destroy-state leftovers   (deletes everything, including the database)"
 	@echo "Add AUTO=1 to skip Terraform's yes/no prompts.   project=$(PROJECT) region=$(REGION) tag=$(TAG)"
 
@@ -152,11 +152,30 @@ logs:
 	gcloud logging read 'resource.type="cloud_run_revision" AND resource.labels.service_name="$(PREFIX)"' \
 	  --project $(PROJECT) --limit 100 --freshness 1h --format='value(timestamp,labels.container_name,textPayload,jsonPayload.message)'
 
-# Runs the daily operations check now (also scheduled by Cloud Scheduler) and prints its result
+# Runs the daily operations check now (also scheduled by Cloud Scheduler) and prints its result.
+# Exit 1 = WARNING, 2 = CRITICAL (Cloud Run shows both as a failed execution). The output is read by execution name:
+# gcloud ignores --freshness with --order asc, and Logging needs a few seconds to receive the job's lines.
 ops-check:
 	gcloud run jobs execute $(PREFIX)-ops-check --region $(REGION) --project $(PROJECT) --wait || true
-	gcloud logging read 'resource.type="cloud_run_job" AND resource.labels.job_name="$(PREFIX)-ops-check"' \
-	  --project $(PROJECT) --limit 30 --freshness 15m --order asc --format='value(textPayload)'
+	exe=$$(gcloud run jobs executions list --job $(PREFIX)-ops-check --region $(REGION) --project $(PROJECT) \
+	  --sort-by=~metadata.creationTimestamp --limit 1 --format='value(metadata.name)')
+	echo "execution $$exe:"
+	out=
+	for i in 1 2 3 4 5 6; do
+	  out=$$(gcloud logging read "resource.type=\"cloud_run_job\" AND labels.\"run.googleapis.com/execution_name\"=\"$$exe\" AND textPayload:*" \
+	    --project $(PROJECT) --order asc --format='value(textPayload)')
+	  if [ -n "$$out" ]; then break; fi
+	  sleep 10
+	done
+	echo "$${out:-no output in Logging yet: run make ops-check-result in a minute}"
+
+# Prints the output of the latest operations check (scheduled or manual) without starting a new one
+ops-check-result:
+	exe=$$(gcloud run jobs executions list --job $(PREFIX)-ops-check --region $(REGION) --project $(PROJECT) \
+	  --sort-by=~metadata.creationTimestamp --limit 1 --format='value(metadata.name)')
+	echo "execution $$exe:"
+	gcloud logging read "resource.type=\"cloud_run_job\" AND labels.\"run.googleapis.com/execution_name\"=\"$$exe\" AND textPayload:*" \
+	  --project $(PROJECT) --order asc --format='value(textPayload)'
 
 demo-password:
 	@gcloud secrets versions access latest --secret $(PREFIX)-demo-password --project $(PROJECT); echo

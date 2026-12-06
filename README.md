@@ -66,7 +66,8 @@ gcloud, Terraform ≥ 1.9, Docker Desktop (running), GNU Make, and Git for Windo
 | Console URL | `make url` |
 | Seeded users' password (`app_env = "demo"`) | `make demo-password` |
 | Recent logs | `make logs` |
-| Operations check now | `make ops-check` (also runs daily from Cloud Scheduler) |
+| Operations check now | `make ops-check` (also runs daily from Cloud Scheduler). Exit 1 = WARNING, 2 = CRITICAL; Cloud Run shows both as a failed execution |
+| Latest check's result | `make ops-check-result` (scheduled or manual run; starts nothing) |
 | Check Terraform | `make validate` (`make fmt` to fix formatting) |
 | Rotate the Foundry key | `make foundry-key`, then `make deploy` |
 | **End of the run** | `make destroy` (confirms retention/authorisation and the project id, then deletes everything including the database), `make destroy-state`, `make leftovers` |
