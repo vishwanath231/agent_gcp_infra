@@ -8,9 +8,13 @@
 #
 # CPU billing (var.cpu_always_on):
 #   false (default, cheapest) = request-based: CPU only while a request is open. A user with the console open keeps the
-#         notifications stream open, so workers run while someone uses the app; with nobody connected, background
-#         work pauses and resumes with the next request.
-#   true  = CPU always on; background work never pauses (~2x the Cloud Run cost).
+#         notifications stream open, so everything runs while someone uses the app. With nobody connected:
+#           - Cloud Scheduler "<name_prefix>-tick" calls POST /api/v1/internal/tick every minute; the request holds CPU
+#             until one scheduler pass has run and the workers are idle, so every job (lease recovery, approvals/SLA,
+#             follow-ups, daily reports, night jobs) and queued tasks keep running;
+#           - except JOB-01, the Outlook poll (MAIL_POLL_REQUIRES_PRESENCE=true): it runs only while a console is open
+#             and starts again within ~15 s of someone opening the app.
+#   true  = CPU always on; background work never pauses, Outlook polled around the clock (~2x the Cloud Run cost).
 #
 # Nothing here exists until images are pushed: var.image_tag is empty until the first `make build`.
 
@@ -49,6 +53,8 @@ locals {
     ALLOW_SIMULATED_INTEGRATIONS = tostring(var.allow_simulated_integrations)
     RUN_WORKERS                  = "true"
     RUN_SCHEDULER                = "true"
+    # request-based CPU: poll Outlook only while someone has the console open (header comment)
+    MAIL_POLL_REQUIRES_PRESENCE = tostring(!var.cpu_always_on)
     # db-f1-micro allows 25 connections; during a deploy the old and the new revision both hold a pool
     DATABASE_POOL_SIZE    = "4"
     DATABASE_MAX_OVERFLOW = "2"
@@ -282,6 +288,7 @@ module "app" {
         SECRET_KEY                  = local.sid["secret-key"]
         DATABASE_URL                = local.sid["database-url"]
         METRICS_TOKEN               = local.sid["metrics-token"]
+        TICK_TOKEN                  = local.sid["tick-token"]
         LITELLM_SALES_API_KEY       = local.sid["litellm-sales-key"]
         LITELLM_PROCUREMENT_API_KEY = local.sid["litellm-procurement-key"]
       }, local.live_profile ? {} : { DEMO_PASSWORD = local.sid["demo-password"] }, local.outlook_secret_env)
@@ -325,4 +332,35 @@ module "app" {
   ]
 
   depends_on = [module.secrets, module.sa_run, module.data_bucket]
+}
+
+# ------------------------------------------------------------------ tick (request-based CPU only)
+# Every minute: gives the in-process scheduler and workers CPU while nobody is connected (header comment). The token
+# only lets the caller start a scheduler pass early; it is also visible in this job's configuration to anyone who may
+# read Cloud Scheduler jobs in the project.
+resource "google_cloud_scheduler_job" "app_tick" {
+  count            = local.deploy && !var.cpu_always_on ? 1 : 0
+  project          = var.project_id
+  region           = var.region
+  name             = "${var.name_prefix}-tick"
+  description      = "Scheduler pass + queued tasks while nobody is connected (request-based CPU)"
+  schedule         = "* * * * *"
+  time_zone        = "Asia/Kolkata"
+  attempt_deadline = "270s" # the tick holds at most TICK_MAX_S = 240 s
+
+  retry_config {
+    retry_count = 0 # the next minute's tick is the retry
+  }
+
+  http_target {
+    http_method = "POST"
+    uri         = "${module.app[0].uri}/api/v1/internal/tick"
+    body        = base64encode("{}")
+    headers = {
+      "Content-Type" = "application/json"
+      "X-Tick-Token" = local.pw["tick-token"]
+    }
+  }
+
+  depends_on = [module.app]
 }

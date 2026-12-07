@@ -12,6 +12,7 @@ locals {
     "litellm-db-password",
     "demo-password",
     "metrics-token",
+    "tick-token", # Cloud Scheduler -> POST /api/v1/internal/tick (request-based CPU only; see app.tf)
   ])
   gateway_keys = toset(["litellm-master-key", "litellm-sales-key", "litellm-procurement-key"])
   derived      = toset(["database-url", "migration-database-url", "litellm-database-url"])
@@ -65,6 +66,7 @@ module "secrets" {
     "database-url"            = ["run", "jobs"]
     "demo-password"           = ["run"]
     "metrics-token"           = ["run"]
+    "tick-token"              = ["run"]
     "litellm-sales-key"       = ["run", "jobs"]
     "litellm-procurement-key" = ["run", "jobs"]
     "litellm-master-key"      = ["run"]

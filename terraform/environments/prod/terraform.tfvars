@@ -28,10 +28,12 @@ db_deletion_protection = true
 # Application files: no previous versions, no soft-delete copies (deleted means deleted, also at teardown).
 data_bucket_versions = false
 
-# One instance (min = max = 1), CPU always allocated (instance-based billing): workers, scheduler, lease recovery and
-# the gateway's spend-log writes never pause. Final owner configuration 06-Dec-2026: 3 vCPU / 4.5 GiB, startup CPU
-# boost, concurrency 80 (module default), timeout 3600 s; the gateway holds ~1.1 GiB at idle.
-cpu_always_on      = true
+# One instance (min = max = 1): 3 vCPU / 4.5 GiB, startup CPU boost, concurrency 80 (module default), timeout 3600 s;
+# the gateway holds ~1.1 GiB at idle (owner configuration 06-Dec-2026).
+# CPU billing, owner request 07-Dec-2026 (cost): request-based. Outlook is polled only while someone has the console
+# open; every other scheduled job and queued task keeps running through the per-minute tick (app.tf header comment).
+# true = back to CPU always allocated (Outlook polled around the clock, ~2x the Cloud Run cost).
+cpu_always_on      = false
 startup_cpu_boost  = true
 frontend_resources = { cpu = "1", memory = "512Mi" }
 backend_resources  = { cpu = "1", memory = "2Gi" }
@@ -77,5 +79,11 @@ backend_env = {
   # --- External sending (owner authorisation 06-Dec-2026). Sends only approved messages, only to the allowlist below.
   ALLOW_EXTERNAL_SEND         = "true"
   EXTERNAL_SEND_AUTHORIZATION = "Owner written authorisation 06-Dec-2026 (activation chat): external sending via Outlook, allowlisted recipients only"
-  MAIL_ALLOWED_RECIPIENTS     = "vishwanatharuchunan@outlook.com" # from the local .env; widen to real customer/supplier domains when authorised
+  MAIL_ALLOWED_RECIPIENTS     = "vishwanatharuchunan@outlook.com,vishwanathvishwabai@gmail.com,vishwanathvishwabai+su2009@gmail.com,vishwanathvishwabai+su2010@gmail.com,vishwanathvishwabai+su2011@gmail.com" # outlook from the local .env; gmail added 06-Dec-2026 by owner authorisation (E2E business test: Gmail plays the customer); +su2009/+su2010/+su2011 plus addresses added 06-Dec-2026 by owner authorisation (Gmail plays suppliers SU-2009/2010/2011). Widen to real customer/supplier domains only when authorised
 }
+
+# Public demo (owner decision 06-Dec-2026, demo.tf): a separate service with its own database, bucket, identities and
+# secrets; APP_ENV=demo, every visitor signed in as demo_login_email without a password, fixture data, mock model,
+# mail simulator. Production above stays password-only. First start: make demo-up.
+demo_enabled     = false # removed 06-Dec-2026 (owner): production only
+demo_login_email = "admin@company.example"
