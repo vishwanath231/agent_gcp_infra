@@ -28,10 +28,12 @@ db_deletion_protection = true
 # Application files: no previous versions, no soft-delete copies (deleted means deleted, also at teardown).
 data_bucket_versions = false
 
-# One instance (min = max = 1), CPU always allocated (instance-based billing): workers, scheduler, lease recovery and
-# the gateway's spend-log writes never pause. Final owner configuration 06-Dec-2026: 3 vCPU / 4.5 GiB, startup CPU
-# boost, concurrency 80 (module default), timeout 3600 s; the gateway holds ~1.1 GiB at idle.
-cpu_always_on      = true
+# One instance (min = max = 1): 3 vCPU / 4.5 GiB, startup CPU boost, concurrency 80 (module default), timeout 3600 s;
+# the gateway holds ~1.1 GiB at idle (owner configuration 06-Dec-2026).
+# CPU billing, owner request 07-Dec-2026 (cost): request-based. Outlook is polled only while someone has the console
+# open; every other scheduled job and queued task keeps running through the per-minute tick (app.tf header comment).
+# true = back to CPU always allocated (Outlook polled around the clock, ~2x the Cloud Run cost).
+cpu_always_on      = false
 startup_cpu_boost  = true
 frontend_resources = { cpu = "1", memory = "512Mi" }
 backend_resources  = { cpu = "1", memory = "2Gi" }
